@@ -10,6 +10,22 @@ all development stays on `main`.
 
 ## Current status
 
+**2026-11-19 — workstation path.** The experiment now runs on WSL2 Ubuntu 24.04 on
+an NVIDIA RTX 2000 Ada workstation (16,380 MiB, driver 596.71, torch 2.14.1+cu130,
+Python 3.12). A fresh-clone bootstrap reconstructs the pinned GSM8K inputs, the
+768-row candidate corpus, the 32-task procedural retention cohort and the exact
+56-task DEV protocol, and reports stock readiness separately from training
+readiness. The supervised CUDA stock path is implemented and qualified: text-only
+remap of the multimodal snapshot (320 text tensors, vision/MTP excluded by
+allowlist), 24 hybrid layers, native bf16, and cached-versus-uncached logits
+agreeing to 8.9e-06 in float32. The complete 112-job frozen cohort measured
+**16/112 correct** (thinking 3/56, non-thinking 13/56); every correct answer ended
+with a natural EOS and 53/56 thinking trajectories hit the 2,048-token cap, with
+no failed attempts or watchdog stops. See the
+[CUDA stock baseline](reports/cuda-stock-baseline-01.md) and the
+[Windows-to-WSL runbook](docs/guide.md). The four-update CUDA LoRA is a separate
+milestone and still needs the archived publisher QA file.
+
 The [current state and completion plan](docs/project-roadmap.md) maps the entire
 pipeline, measured results, remaining gates and acceptance criteria. A reproducible
 [CPU readiness audit](reports/project-readiness-20261018.json) now checks the local

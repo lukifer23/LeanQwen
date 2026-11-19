@@ -36,6 +36,20 @@ def test_parse_prefill_and_accounting():
     assert parse_tokens([97, 1, 98, 2, 99], Tokenizer(), False).reasoning_tokens == 1
 
 
+def test_parse_accepts_plain_hf_single_eos_metadata():
+    from qwenlean.inference.parsing import eos_id_set
+
+    class HFTokenizer:
+        eos_token_id = 99
+        convert_tokens_to_ids = Tokenizer.convert_tokens_to_ids
+        decode = Tokenizer.decode
+
+    tokenizer = HFTokenizer()
+    assert eos_id_set(tokenizer) == {99}
+    parsed = parse_tokens([1, 98, 2, 99], tokenizer, True)
+    assert parsed.parse_status == "complete" and parsed.final == "FINAL: 5"
+
+
 @pytest.mark.parametrize(
     "text,expected,correct",
     [

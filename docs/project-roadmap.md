@@ -183,3 +183,45 @@ The trainer performs fresh admission itself and must retain the independent live
 watchdog. Existing output destinations are protected. Do not run historical bare
 inference/diagnostic commands during this safety-restricted stage. Do not stop
 unrelated applications, clear another project's caches or relax resource limits.
+
+## 2026-11-19 — workstation execution path and CUDA qualification
+
+The practical execution target moved to a Windows workstation running WSL2 Ubuntu
+24.04 (RTX 2000 Ada, 16,380 MiB, driver 596.71, 31.8 GiB WSL RAM, 8 GiB swap,
+torch 2.14.1+cu130). The Mac admission refusal remains a historical observation of
+that session, not a measured MLX limit.
+
+Fresh-clone bootstrap (CPU, verified on the workstation): pinned GSM8K files, the
+metadata/tokenizer allowlist and the weight shard match the recorded hashes; the
+768-row candidate corpus, 32-task retention cohort and 56-task frozen DEV cohort
+reproduce their exact identities. Stock DEV readiness and training readiness are
+reported independently. The archived publisher QA file is still required for the
+approved pool; its recorded SHA-256 does not match the live HTML, and no hash was
+substituted.
+
+CUDA stock inference is implemented and qualified: text-only remap of the
+multimodal checkpoint (320 text tensors; vision tower and MTP head excluded by
+allowlist), 24 hybrid layers, native bf16, the audited EOS set, isolated RNG, and
+frozen prompts/sampler/seed/cap unchanged by a hashed execution overlay. The hybrid
+cache matches an uncached forward to 8.9e-06 maximum absolute logit difference in
+float32 with identical top-1. Qualification covered both templates, a natural EOS,
+a capped trajectory, device telemetry, and a forced stop/resume with no duplicate
+samples and no premature report.
+
+The complete 112-job frozen CUDA stock cohort measured **16/112 correct**
+(thinking 3/56 = 5.4%, non-thinking 13/56 = 23.2%). Every correct answer ended
+with a natural EOS. Thinking was capped on 53/56 trajectories (unclosed) with a
+median 2,048 total tokens and 51.9 s; non-thinking capped on 26/56 with a median
+472 tokens and 11.1 s. Source-DEV accuracy was 1/24 thinking and 7/24
+non-thinking; procedural retention was 2/32 and 6/32. No attempt failed, no
+admission was refused and no watchdog stopped the sequence. 28 supervised
+invocations ran serially with a fresh admission each time; peak device memory was
+1.69 GB reserved and peak process RSS 2.68 GB. The raw records live in the ignored
+`runs/cuda-stock-dev-v1`; the published summary is
+[`reports/cuda-stock-baseline-01.json`](../reports/cuda-stock-baseline-01.json)
+with the readable [baseline report](../reports/cuda-stock-baseline-01.md).
+
+Next gates: the four-update CUDA LoRA smoke, which needs the archived QA file and
+separate authorization; then capacity measurement and one bounded improvement
+pilot compared against this same CUDA stock baseline with the strict paired
+command. No improvement is claimed.

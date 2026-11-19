@@ -26,7 +26,7 @@ Compatibility audit:
 
 | Stack | Exact-checkpoint evidence | Remaining uncertainty |
 |---|---|---|
-| Transformers 5.18.0 | AutoModelForCausalLM loads Qwen3.5 and generates on MPS | CUDA performance not measured |
+| Transformers 5.18.0 / torch 2.14.1+cu130 | Text-only Qwen3_5ForCausalLM built from the pinned snapshot; 320 text tensors loaded strictly, vision and MTP excluded; deterministic forward and hybrid cache equivalence (8.9e-06 fp32) | Optimizer/backward not implemented for CUDA |
 | PyTorch 2.14.1 MPS | MPS available; bf16 eager inference works; 64-token diagnostic took 7.42 s | Hybrid kernels use reference PyTorch implementations; training backward not tested |
 | PEFT 0.21.2 | Real r=4 q_proj/v_proj adapter attachment succeeds: 159,744 trainable parameters | Backward/optimizer not tested; explicit modules needed |
 | TRL 1.14.1 | Installed code includes Qwen3.5 thinking/non-thinking and training templates | No SFT/DPO run; template support alone is not end-to-end training validation |
@@ -53,11 +53,12 @@ Apple device imports are isolated in `inference/mlx_backend.py` and
 when the local encoder is explicitly constructed.
 Diagnostic scripts import the frameworks they probe directly. The runner consumes a backend
 with `generate(prompt, seed, config)` and `tokenizer`. Scoring, provenance, procedural
-tasks and statistics are independent of device and model framework. A future
-Transformers/CUDA backend can implement that interface; macOS/Linux process
-locking currently uses POSIX `flock`. Windows is not a validated target. No CUDA implementation
-is claimed in this milestone. The implemented MLX training command awaits its
-actual optimizer/save/reload smoke validation.
+tasks and statistics are independent of device and model framework. The
+Transformers/CUDA backend implements the same interface in
+`inference/torch_backend.py` with an explicit text-only remap. macOS and Linux
+(including WSL2 Ubuntu) use POSIX `flock`; native Windows is not a validated
+target. CUDA training is not implemented yet. The implemented MLX training command
+awaits its actual optimizer/save/reload smoke validation.
 
 ## Thinking and sampler semantics
 

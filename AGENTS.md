@@ -22,3 +22,16 @@
 - Preserve historical v1/v5 artifacts; new prompt experiments use independent IDs/scoring contracts and task-clustered replicate statistics.
 
 - Phase 4D continues the same source and hardware contracts: make one fresh CPU admission, then at most one qualified four-step smoke and serial monitored stock DEV batches. Admission refusal or a resource failure stops model work with no automatic retry. Full improvement SFT remains proposal-only. Internal pending-checkpoint reload requires the live owned watchdog, exact attempt/config/source and saved tensor hash; ordinary loading and offline adapter verification require complete approval. Preserve every prior attempt.
+
+- Workstation CUDA authorization (user-delegated 2026-11-19): WSL2 Ubuntu 24.04 on the
+  RTX 2000 Ada workstation, driver 596.71, torch 2.14.1+cu130, Python 3.12. This
+  authorizes the CUDA stock inference qualification and monitored baseline only; it
+  does not authorize optimizer work. Device profile
+  `configs/evaluation/stock-dev-cuda-supervised.yaml`: at least 8 GiB host RAM
+  available, 8 GiB free VRAM at admission, 4 GiB free VRAM while running, at most
+  2 GiB occupied swap at start, 128 MiB occupied-swap growth, 512 MiB swap-out
+  growth, 6 GiB process RSS, and 600 s per invocation of at most four jobs. Missing
+  mandatory telemetry, OOM, monitor failure, a refused admission or a timeout stops
+  the sequence with no automatic retry and no unrelated process termination. The
+  frozen Mac floors and MLX path are unchanged. The four-update CUDA LoRA smoke
+  still requires the archived publisher QA file and separate authorization.

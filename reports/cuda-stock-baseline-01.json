@@ -1,0 +1,1541 @@
+{
+  "completion": {
+    "accuracy": null,
+    "completed_jobs": 112,
+    "contract": {
+      "adapter": null,
+      "execution_overlay_hash": "8fd4ff38a90906ac09f493f03c96660abce3c7a16b1024cf5420464d3447eab4",
+      "frozen_configs_hash": "6ec8d7bf260dcea0d867aa3a5b589fdf18b441afec7937845668dbd3aaa7acbe",
+      "protocol_hash": "5bc818fe5e780e6e5715b6380991639bcc9ec540a53ae1c8e45c7d8124343efd"
+    },
+    "execution": {
+      "backend": "torch-cuda",
+      "device": "cuda:0",
+      "frozen_configs_hash": "6ec8d7bf260dcea0d867aa3a5b589fdf18b441afec7937845668dbd3aaa7acbe",
+      "overlay_hash": "8fd4ff38a90906ac09f493f03c96660abce3c7a16b1024cf5420464d3447eab4"
+    },
+    "infrastructure_failed_attempts": [],
+    "modes": {
+      "nonthinking": {
+        "accuracy": 0.23214285714285715,
+        "accuracy_bootstrap_ci95": [
+          0.125,
+          0.3392857142857143
+        ],
+        "accuracy_over_median_reasoning_tokens": 0.23214285714285715,
+        "accuracy_unit": "one_trajectory_per_task",
+        "accuracy_wilson_ci95": [
+          0.1409937910920862,
+          0.35768153215010856
+        ],
+        "aggregate_output_tokens_per_second": 37.747669410379885,
+        "backends": [
+          "torch-cuda"
+        ],
+        "by_family": {
+          "algebra": {
+            "accuracy": 0.25,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "arithmetic": {
+            "accuracy": 0.5,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "boolean_logic": {
+            "accuracy": 0.5,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "counting": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "external_math_word_problem": {
+            "accuracy": 0.2916666666666667,
+            "n": 24,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 24,
+            "unique_tasks": 24
+          },
+          "ordering": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "sequence": {
+            "accuracy": 0.25,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "state_machine": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "word_problem": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          }
+        },
+        "candidate_conclusion_found": 0,
+        "candidate_correct_then_wrong_final": 0,
+        "device_names": [
+          "NVIDIA RTX 2000 Ada Generation"
+        ],
+        "device_peak_bytes": 1671430144,
+        "device_peak_method": [
+          "torch.cuda.max_memory_reserved"
+        ],
+        "excessive_reasoning_rate": {
+          "1024": 0.0,
+          "2048": 0.0,
+          "4096": 0.0,
+          "512": 0.0
+        },
+        "final_tokens": {
+          "mean": 1050.9107142857142,
+          "p50": 471.0,
+          "p75": 2048.0,
+          "p90": 2048.0,
+          "p95": 2048.0,
+          "p99": 2048.0
+        },
+        "format_applicable_generations": 56,
+        "format_compliance_rate": 0.35714285714285715,
+        "format_meta_density": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "generation_error_count": 0,
+        "latency_s": {
+          "mean": 27.85460519801789,
+          "p50": 11.139822344500317,
+          "p75": 51.57166811125012,
+          "p90": 60.289028942000186,
+          "p95": 64.08715242700009,
+          "p99": 67.17304879094988
+        },
+        "lexical_redundancy_density": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "longest_repeated_span_words": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "loop_rate": 0.0,
+        "max_output_rate": 0.4642857142857143,
+        "mlx_peak_bytes": null,
+        "n": 56,
+        "output_loop_rate": 0.0,
+        "reasoning_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "repetition_density": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "rss_peak_observed_bytes": 2682003456,
+        "scoring_versions": [
+          "terminal_numeric_policies_v6"
+        ],
+        "strict_final_accuracy": 0.07142857142857142,
+        "task_accuracy_bootstrap_ci95": [
+          0.125,
+          0.3392857142857143
+        ],
+        "task_mean_accuracy": 0.23214285714285715,
+        "termination_counts": {
+          "eos": 30,
+          "max_output_tokens": 26
+        },
+        "total_generations": 56,
+        "total_output_tokens": {
+          "mean": 1051.4464285714287,
+          "p50": 472.0,
+          "p75": 2048.0,
+          "p90": 2048.0,
+          "p95": 2048.0,
+          "p99": 2048.0
+        },
+        "unclosed_thinking_rate": 0.0,
+        "unique_tasks": 56,
+        "within_task_variation": {
+          "fraction_tasks_with_mixed_correctness": 0.0,
+          "mean_total_token_std": 0.0,
+          "per_task_accuracy": {
+            "dev_id-solver-reasoning-v1.1-algebra-a5712ee28115c3397e1a": 0.0,
+            "dev_id-solver-reasoning-v1.1-algebra-c8d10efffd8ae7d98313": 1.0,
+            "dev_id-solver-reasoning-v1.1-arithmetic-439d872787597b0afa68": 0.0,
+            "dev_id-solver-reasoning-v1.1-arithmetic-5c8572dfd22cd025cd3b": 1.0,
+            "dev_id-solver-reasoning-v1.1-boolean_logic-39bb28ef2b47a65f72d5": 1.0,
+            "dev_id-solver-reasoning-v1.1-boolean_logic-b102c17d4f339e865f8f": 0.0,
+            "dev_id-solver-reasoning-v1.1-counting-335d6cdb8c0442bbb618": 0.0,
+            "dev_id-solver-reasoning-v1.1-counting-3a3eeee47b77a032a05d": 0.0,
+            "dev_id-solver-reasoning-v1.1-ordering-1a6b69d226e139d1367a": 0.0,
+            "dev_id-solver-reasoning-v1.1-ordering-f91affde2990035542ed": 0.0,
+            "dev_id-solver-reasoning-v1.1-sequence-458c81a494fa1f7a0b5a": 1.0,
+            "dev_id-solver-reasoning-v1.1-sequence-95a21ad1527bf97d0b40": 0.0,
+            "dev_id-solver-reasoning-v1.1-state_machine-52ad96d72761a7fcd85a": 0.0,
+            "dev_id-solver-reasoning-v1.1-state_machine-8facd7ad755eca27b173": 0.0,
+            "dev_id-solver-reasoning-v1.1-word_problem-6abb58cf6fe88179d68f": 0.0,
+            "dev_id-solver-reasoning-v1.1-word_problem-c26dfbed84d70c3f7c8e": 0.0,
+            "dev_ood-solver-reasoning-v1.1-algebra-0fe814e141e4944f7540": 0.0,
+            "dev_ood-solver-reasoning-v1.1-algebra-2977c86c167900818131": 0.0,
+            "dev_ood-solver-reasoning-v1.1-arithmetic-0118910493dd5faf86f2": 0.0,
+            "dev_ood-solver-reasoning-v1.1-arithmetic-3df61dc452ae3e268d19": 1.0,
+            "dev_ood-solver-reasoning-v1.1-boolean_logic-26953f4eeea27a5825ee": 0.0,
+            "dev_ood-solver-reasoning-v1.1-boolean_logic-a8b2503b4f900a44a522": 1.0,
+            "dev_ood-solver-reasoning-v1.1-counting-556e05b209ff7a2e0eed": 0.0,
+            "dev_ood-solver-reasoning-v1.1-counting-d6149f543c79c4e97633": 0.0,
+            "dev_ood-solver-reasoning-v1.1-ordering-b65dd002e61c45fc2b95": 0.0,
+            "dev_ood-solver-reasoning-v1.1-ordering-efe182e872896a40dbff": 0.0,
+            "dev_ood-solver-reasoning-v1.1-sequence-0974e7f18e9f078b1c21": 0.0,
+            "dev_ood-solver-reasoning-v1.1-sequence-e2c08cb96d370199fbb4": 0.0,
+            "dev_ood-solver-reasoning-v1.1-state_machine-ca79eeecd56d86fa484e": 0.0,
+            "dev_ood-solver-reasoning-v1.1-state_machine-ced851c472fd2744f89a": 0.0,
+            "dev_ood-solver-reasoning-v1.1-word_problem-1f4bb911378fffe10064": 0.0,
+            "dev_ood-solver-reasoning-v1.1-word_problem-bbd1c165ba4c8ed99126": 0.0,
+            "gsm8k-human-train-00049-75c9ba6c88d37dc0": 1.0,
+            "gsm8k-human-train-00574-4b840a9b156887c2": 1.0,
+            "gsm8k-human-train-01067-8b52959972973d1d": 0.0,
+            "gsm8k-human-train-01155-031c58da0a1ecd59": 1.0,
+            "gsm8k-human-train-01436-1c55179b2b1e7f71": 0.0,
+            "gsm8k-human-train-01763-558c5ee14b6f52c8": 0.0,
+            "gsm8k-human-train-01829-bf0d9ea07337b3c3": 0.0,
+            "gsm8k-human-train-02225-caa013844bc5ee4c": 0.0,
+            "gsm8k-human-train-02323-b93a091525cee4d5": 0.0,
+            "gsm8k-human-train-02688-51010778b8a45e8a": 0.0,
+            "gsm8k-human-train-03358-de58466b661143fc": 0.0,
+            "gsm8k-human-train-04248-3740e6bdcbcdaee0": 0.0,
+            "gsm8k-human-train-04293-13dc4f5ed9913f3a": 0.0,
+            "gsm8k-human-train-04658-db51803a5bac10c6": 0.0,
+            "gsm8k-human-train-04845-3f0632a6928c4dd8": 1.0,
+            "gsm8k-human-train-05111-a9032f4c6275dd3a": 0.0,
+            "gsm8k-human-train-05193-9d7020978f72a437": 1.0,
+            "gsm8k-human-train-05480-eb20af8d251a12b6": 0.0,
+            "gsm8k-human-train-06040-527ee1b70e35e705": 1.0,
+            "gsm8k-human-train-06386-a6dcb54fda8fed82": 1.0,
+            "gsm8k-human-train-07128-0e0476ae5992699d": 0.0,
+            "gsm8k-human-train-07145-a534993b3b3288de": 0.0,
+            "gsm8k-human-train-07290-2749705acc896e5c": 0.0,
+            "gsm8k-human-train-07360-cbeaa0fcb6338a15": 0.0
+          },
+          "tasks_with_mixed_correctness": 0
+        }
+      },
+      "thinking": {
+        "accuracy": 0.05357142857142857,
+        "accuracy_bootstrap_ci95": [
+          0.0,
+          0.10714285714285714
+        ],
+        "accuracy_over_median_reasoning_tokens": 2.6157924107142856e-05,
+        "accuracy_unit": "one_trajectory_per_task",
+        "accuracy_wilson_ci95": [
+          0.018385781382109126,
+          0.14607309068821533
+        ],
+        "aggregate_output_tokens_per_second": 37.39515281812215,
+        "backends": [
+          "torch-cuda"
+        ],
+        "by_family": {
+          "algebra": {
+            "accuracy": 0.25,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 1653.25,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "arithmetic": {
+            "accuracy": 0.25,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 1973.75,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "boolean_logic": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 2048.0,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "counting": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 2048.0,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "external_math_word_problem": {
+            "accuracy": 0.041666666666666664,
+            "n": 24,
+            "reasoning_tokens": {
+              "mean": 1981.125,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 24,
+            "unique_tasks": 24
+          },
+          "ordering": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 2048.0,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "sequence": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 2048.0,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "state_machine": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 2048.0,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          },
+          "word_problem": {
+            "accuracy": 0.0,
+            "n": 4,
+            "reasoning_tokens": {
+              "mean": 2048.0,
+              "p50": 2048.0,
+              "p75": 2048.0,
+              "p90": 2048.0,
+              "p95": 2048.0,
+              "p99": 2048.0
+            },
+            "total_generations": 4,
+            "unique_tasks": 4
+          }
+        },
+        "candidate_conclusion_found": 26,
+        "candidate_correct_then_wrong_final": 0,
+        "device_names": [
+          "NVIDIA RTX 2000 Ada Generation"
+        ],
+        "device_peak_bytes": 1692401664,
+        "device_peak_method": [
+          "torch.cuda.max_memory_reserved"
+        ],
+        "excessive_reasoning_rate": {
+          "1024": 0.9642857142857143,
+          "2048": 0.0,
+          "4096": 0.0,
+          "512": 0.9642857142857143
+        },
+        "final_tokens": {
+          "mean": 1.5178571428571428,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.5,
+          "p99": 37.65000000000022
+        },
+        "format_applicable_generations": 56,
+        "format_compliance_rate": 0.03571428571428571,
+        "format_meta_density": {
+          "mean": 0.09882882841117555,
+          "p50": 0.08352320331409421,
+          "p75": 0.1471271642894858,
+          "p90": 0.21284331997496103,
+          "p95": 0.2450567612135992,
+          "p99": 0.2994451328258592
+        },
+        "generation_error_count": 0,
+        "latency_s": {
+          "mean": 53.14764443885723,
+          "p50": 51.91339606849988,
+          "p75": 58.723621925750194,
+          "p90": 63.64051494400019,
+          "p95": 66.1663736715002,
+          "p99": 67.64709115915034
+        },
+        "lexical_redundancy_density": {
+          "mean": 0.07765225945871967,
+          "p50": 0.016804943762562544,
+          "p75": 0.0635125302155789,
+          "p90": 0.278950478032012,
+          "p95": 0.46661944142547923,
+          "p99": 0.4852817235375934
+        },
+        "longest_repeated_span_words": {
+          "mean": 18.178571428571427,
+          "p50": 13.0,
+          "p75": 21.0,
+          "p90": 34.5,
+          "p95": 45.0,
+          "p99": 60.65000000000005
+        },
+        "loop_rate": 0.0,
+        "max_output_rate": 0.9464285714285714,
+        "mlx_peak_bytes": null,
+        "n": 56,
+        "output_loop_rate": 0.0,
+        "reasoning_tokens": {
+          "mean": 1985.8392857142858,
+          "p50": 2048.0,
+          "p75": 2048.0,
+          "p90": 2048.0,
+          "p95": 2048.0,
+          "p99": 2048.0
+        },
+        "repetition_density": {
+          "mean": 0.10985431384702456,
+          "p50": 0.0796300700431945,
+          "p75": 0.13797432589480868,
+          "p90": 0.27120325098644704,
+          "p95": 0.3411194239626354,
+          "p99": 0.3847611738024118
+        },
+        "rss_peak_observed_bytes": 2679164928,
+        "scoring_versions": [
+          "terminal_numeric_policies_v6"
+        ],
+        "strict_final_accuracy": 0.03571428571428571,
+        "task_accuracy_bootstrap_ci95": [
+          0.0,
+          0.10714285714285714
+        ],
+        "task_mean_accuracy": 0.05357142857142857,
+        "termination_counts": {
+          "eos": 3,
+          "max_output_tokens": 53
+        },
+        "total_generations": 56,
+        "total_output_tokens": {
+          "mean": 1987.4642857142858,
+          "p50": 2048.0,
+          "p75": 2048.0,
+          "p90": 2048.0,
+          "p95": 2048.0,
+          "p99": 2048.0
+        },
+        "unclosed_thinking_rate": 0.9464285714285714,
+        "unique_tasks": 56,
+        "within_task_variation": {
+          "fraction_tasks_with_mixed_correctness": 0.0,
+          "mean_total_token_std": 0.0,
+          "per_task_accuracy": {
+            "dev_id-solver-reasoning-v1.1-algebra-a5712ee28115c3397e1a": 0.0,
+            "dev_id-solver-reasoning-v1.1-algebra-c8d10efffd8ae7d98313": 0.0,
+            "dev_id-solver-reasoning-v1.1-arithmetic-439d872787597b0afa68": 0.0,
+            "dev_id-solver-reasoning-v1.1-arithmetic-5c8572dfd22cd025cd3b": 0.0,
+            "dev_id-solver-reasoning-v1.1-boolean_logic-39bb28ef2b47a65f72d5": 0.0,
+            "dev_id-solver-reasoning-v1.1-boolean_logic-b102c17d4f339e865f8f": 0.0,
+            "dev_id-solver-reasoning-v1.1-counting-335d6cdb8c0442bbb618": 0.0,
+            "dev_id-solver-reasoning-v1.1-counting-3a3eeee47b77a032a05d": 0.0,
+            "dev_id-solver-reasoning-v1.1-ordering-1a6b69d226e139d1367a": 0.0,
+            "dev_id-solver-reasoning-v1.1-ordering-f91affde2990035542ed": 0.0,
+            "dev_id-solver-reasoning-v1.1-sequence-458c81a494fa1f7a0b5a": 0.0,
+            "dev_id-solver-reasoning-v1.1-sequence-95a21ad1527bf97d0b40": 0.0,
+            "dev_id-solver-reasoning-v1.1-state_machine-52ad96d72761a7fcd85a": 0.0,
+            "dev_id-solver-reasoning-v1.1-state_machine-8facd7ad755eca27b173": 0.0,
+            "dev_id-solver-reasoning-v1.1-word_problem-6abb58cf6fe88179d68f": 0.0,
+            "dev_id-solver-reasoning-v1.1-word_problem-c26dfbed84d70c3f7c8e": 0.0,
+            "dev_ood-solver-reasoning-v1.1-algebra-0fe814e141e4944f7540": 0.0,
+            "dev_ood-solver-reasoning-v1.1-algebra-2977c86c167900818131": 1.0,
+            "dev_ood-solver-reasoning-v1.1-arithmetic-0118910493dd5faf86f2": 0.0,
+            "dev_ood-solver-reasoning-v1.1-arithmetic-3df61dc452ae3e268d19": 1.0,
+            "dev_ood-solver-reasoning-v1.1-boolean_logic-26953f4eeea27a5825ee": 0.0,
+            "dev_ood-solver-reasoning-v1.1-boolean_logic-a8b2503b4f900a44a522": 0.0,
+            "dev_ood-solver-reasoning-v1.1-counting-556e05b209ff7a2e0eed": 0.0,
+            "dev_ood-solver-reasoning-v1.1-counting-d6149f543c79c4e97633": 0.0,
+            "dev_ood-solver-reasoning-v1.1-ordering-b65dd002e61c45fc2b95": 0.0,
+            "dev_ood-solver-reasoning-v1.1-ordering-efe182e872896a40dbff": 0.0,
+            "dev_ood-solver-reasoning-v1.1-sequence-0974e7f18e9f078b1c21": 0.0,
+            "dev_ood-solver-reasoning-v1.1-sequence-e2c08cb96d370199fbb4": 0.0,
+            "dev_ood-solver-reasoning-v1.1-state_machine-ca79eeecd56d86fa484e": 0.0,
+            "dev_ood-solver-reasoning-v1.1-state_machine-ced851c472fd2744f89a": 0.0,
+            "dev_ood-solver-reasoning-v1.1-word_problem-1f4bb911378fffe10064": 0.0,
+            "dev_ood-solver-reasoning-v1.1-word_problem-bbd1c165ba4c8ed99126": 0.0,
+            "gsm8k-human-train-00049-75c9ba6c88d37dc0": 0.0,
+            "gsm8k-human-train-00574-4b840a9b156887c2": 0.0,
+            "gsm8k-human-train-01067-8b52959972973d1d": 0.0,
+            "gsm8k-human-train-01155-031c58da0a1ecd59": 0.0,
+            "gsm8k-human-train-01436-1c55179b2b1e7f71": 0.0,
+            "gsm8k-human-train-01763-558c5ee14b6f52c8": 0.0,
+            "gsm8k-human-train-01829-bf0d9ea07337b3c3": 0.0,
+            "gsm8k-human-train-02225-caa013844bc5ee4c": 0.0,
+            "gsm8k-human-train-02323-b93a091525cee4d5": 0.0,
+            "gsm8k-human-train-02688-51010778b8a45e8a": 0.0,
+            "gsm8k-human-train-03358-de58466b661143fc": 0.0,
+            "gsm8k-human-train-04248-3740e6bdcbcdaee0": 0.0,
+            "gsm8k-human-train-04293-13dc4f5ed9913f3a": 0.0,
+            "gsm8k-human-train-04658-db51803a5bac10c6": 0.0,
+            "gsm8k-human-train-04845-3f0632a6928c4dd8": 0.0,
+            "gsm8k-human-train-05111-a9032f4c6275dd3a": 0.0,
+            "gsm8k-human-train-05193-9d7020978f72a437": 0.0,
+            "gsm8k-human-train-05480-eb20af8d251a12b6": 0.0,
+            "gsm8k-human-train-06040-527ee1b70e35e705": 0.0,
+            "gsm8k-human-train-06386-a6dcb54fda8fed82": 1.0,
+            "gsm8k-human-train-07128-0e0476ae5992699d": 0.0,
+            "gsm8k-human-train-07145-a534993b3b3288de": 0.0,
+            "gsm8k-human-train-07290-2749705acc896e5c": 0.0,
+            "gsm8k-human-train-07360-cbeaa0fcb6338a15": 0.0
+          },
+          "tasks_with_mixed_correctness": 0
+        }
+      }
+    },
+    "planned_jobs": 112,
+    "resource_events": [],
+    "status": "complete"
+  },
+  "contract": {
+    "adapter": null,
+    "execution_overlay_hash": "8fd4ff38a90906ac09f493f03c96660abce3c7a16b1024cf5420464d3447eab4",
+    "frozen_configs_hash": "6ec8d7bf260dcea0d867aa3a5b589fdf18b441afec7937845668dbd3aaa7acbe",
+    "protocol_hash": "5bc818fe5e780e6e5715b6380991639bcc9ec540a53ae1c8e45c7d8124343efd"
+  },
+  "counts": {
+    "nonthinking": {
+      "eos": 30,
+      "max_output_tokens": 26
+    },
+    "thinking": {
+      "eos": 3,
+      "max_output_tokens": 53
+    }
+  },
+  "harder_source_slice": {
+    "nonthinking": {
+      "accuracy": 0.1111111111111111,
+      "cap_rate": 0.4444444444444444,
+      "correct_natural_eos": 1,
+      "device_peak_bytes": 1669332992,
+      "eos_rate": 0.5555555555555556,
+      "latency_s_median": 11.212102697000319,
+      "n": 9,
+      "output_tokens_per_second_mean": 34.693058638658336,
+      "parse_status": {
+        "complete": 9
+      },
+      "reasoning_tokens_median": 0,
+      "rss_peak_observed_bytes": 2682003456,
+      "termination": {
+        "eos": 5,
+        "max_output_tokens": 4
+      },
+      "total_tokens_mean": 1077.2222222222222,
+      "total_tokens_median": 493,
+      "unclosed_thinking": 0
+    },
+    "thinking": {
+      "accuracy": 0.0,
+      "cap_rate": 1.0,
+      "correct_natural_eos": 0,
+      "device_peak_bytes": 1669332992,
+      "eos_rate": 0.0,
+      "latency_s_median": 56.5268589060006,
+      "n": 9,
+      "output_tokens_per_second_mean": 36.82167256070318,
+      "parse_status": {
+        "unclosed_thinking": 9
+      },
+      "reasoning_tokens_median": 2048,
+      "rss_peak_observed_bytes": 2667663360,
+      "termination": {
+        "max_output_tokens": 9
+      },
+      "total_tokens_mean": 2048.0,
+      "total_tokens_median": 2048,
+      "unclosed_thinking": 9
+    }
+  },
+  "model": {
+    "attn_implementation": "sdpa",
+    "backend": "torch-cuda",
+    "backend_version": "torch-cuda-text-v1",
+    "capability": [
+      8,
+      9
+    ],
+    "config_hash": "7755fa7f94c366b1bc8db482e9a3c56721093ece9ed6a8234560e443b13168d1",
+    "context_config_hash": "9564f77845555c57734ee27b11b025f8311bfa9828440c6ebfa024d28e0cf47b",
+    "context_window_tokens": 262144,
+    "device": "cuda:0",
+    "device_name": "NVIDIA RTX 2000 Ada Generation",
+    "eos_metadata_warnings": [],
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "model": "Qwen/Qwen3.5-0.8B",
+    "precision": "upstream_unquantized_bfloat16_text_weights",
+    "prefill_strategy": "single_forward_full_prompt",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "sampler": "torch-generated-only-penalties-temp-topk-topp-minp-v1",
+    "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "use_kernels": false,
+    "weight_loading": {
+      "cast_to_bfloat16": 284,
+      "device": "cuda:0",
+      "format": "safetensors-text-remap-v1",
+      "kept_float32": [
+        "model.layers.0.linear_attn.A_log",
+        "model.layers.0.linear_attn.dt_bias",
+        "model.layers.1.linear_attn.A_log",
+        "model.layers.1.linear_attn.dt_bias",
+        "model.layers.10.linear_attn.A_log",
+        "model.layers.10.linear_attn.dt_bias",
+        "model.layers.12.linear_attn.A_log",
+        "model.layers.12.linear_attn.dt_bias",
+        "model.layers.13.linear_attn.A_log",
+        "model.layers.13.linear_attn.dt_bias",
+        "model.layers.14.linear_attn.A_log",
+        "model.layers.14.linear_attn.dt_bias",
+        "model.layers.16.linear_attn.A_log",
+        "model.layers.16.linear_attn.dt_bias",
+        "model.layers.17.linear_attn.A_log",
+        "model.layers.17.linear_attn.dt_bias",
+        "model.layers.18.linear_attn.A_log",
+        "model.layers.18.linear_attn.dt_bias",
+        "model.layers.2.linear_attn.A_log",
+        "model.layers.2.linear_attn.dt_bias",
+        "model.layers.20.linear_attn.A_log",
+        "model.layers.20.linear_attn.dt_bias",
+        "model.layers.21.linear_attn.A_log",
+        "model.layers.21.linear_attn.dt_bias",
+        "model.layers.22.linear_attn.A_log",
+        "model.layers.22.linear_attn.dt_bias",
+        "model.layers.4.linear_attn.A_log",
+        "model.layers.4.linear_attn.dt_bias",
+        "model.layers.5.linear_attn.A_log",
+        "model.layers.5.linear_attn.dt_bias",
+        "model.layers.6.linear_attn.A_log",
+        "model.layers.6.linear_attn.dt_bias",
+        "model.layers.8.linear_attn.A_log",
+        "model.layers.8.linear_attn.dt_bias",
+        "model.layers.9.linear_attn.A_log",
+        "model.layers.9.linear_attn.dt_bias"
+      ],
+      "missing_tensors": [],
+      "parameter_dtypes": [
+        "torch.bfloat16",
+        "torch.float32"
+      ],
+      "skipped": {
+        "mtp_head": 15,
+        "vision_tower": 153
+      },
+      "skipped_allowlist": [
+        "model.visual.",
+        "mtp."
+      ],
+      "skipped_justification": "Text inference only: the vision tower and the unused MTP head are excluded by explicit prefix allowlist; every remaining text tensor is loaded strictly.",
+      "text_tensors": 320,
+      "tied_lm_head_from_embedding": true,
+      "unexpected_tensors": []
+    },
+    "weights_identifier": "Qwen/Qwen3.5-0.8B@2fc06364715b967f1860aea9cf38778875588b17:original-bf16:text-only"
+  },
+  "modes": {
+    "nonthinking": {
+      "accuracy": 0.23214285714285715,
+      "accuracy_bootstrap_ci95": [
+        0.125,
+        0.3392857142857143
+      ],
+      "accuracy_over_median_reasoning_tokens": 0.23214285714285715,
+      "accuracy_unit": "one_trajectory_per_task",
+      "accuracy_wilson_ci95": [
+        0.1409937910920862,
+        0.35768153215010856
+      ],
+      "aggregate_output_tokens_per_second": 37.747669410379885,
+      "backends": [
+        "torch-cuda"
+      ],
+      "by_family": {
+        "algebra": {
+          "accuracy": 0.25,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "arithmetic": {
+          "accuracy": 0.5,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "boolean_logic": {
+          "accuracy": 0.5,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "counting": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "external_math_word_problem": {
+          "accuracy": 0.2916666666666667,
+          "n": 24,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 24,
+          "unique_tasks": 24
+        },
+        "ordering": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "sequence": {
+          "accuracy": 0.25,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "state_machine": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "word_problem": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        }
+      },
+      "candidate_conclusion_found": 0,
+      "candidate_correct_then_wrong_final": 0,
+      "device_names": [
+        "NVIDIA RTX 2000 Ada Generation"
+      ],
+      "device_peak_bytes": 1671430144,
+      "device_peak_method": [
+        "torch.cuda.max_memory_reserved"
+      ],
+      "excessive_reasoning_rate": {
+        "1024": 0.0,
+        "2048": 0.0,
+        "4096": 0.0,
+        "512": 0.0
+      },
+      "final_tokens": {
+        "mean": 1050.9107142857142,
+        "p50": 471.0,
+        "p75": 2048.0,
+        "p90": 2048.0,
+        "p95": 2048.0,
+        "p99": 2048.0
+      },
+      "format_applicable_generations": 56,
+      "format_compliance_rate": 0.35714285714285715,
+      "format_meta_density": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "generation_error_count": 0,
+      "latency_s": {
+        "mean": 27.85460519801789,
+        "p50": 11.139822344500317,
+        "p75": 51.57166811125012,
+        "p90": 60.289028942000186,
+        "p95": 64.08715242700009,
+        "p99": 67.17304879094988
+      },
+      "lexical_redundancy_density": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longest_repeated_span_words": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "loop_rate": 0.0,
+      "max_output_rate": 0.4642857142857143,
+      "mlx_peak_bytes": null,
+      "n": 56,
+      "output_loop_rate": 0.0,
+      "reasoning_tokens": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "repetition_density": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "rss_peak_observed_bytes": 2682003456,
+      "scoring_versions": [
+        "terminal_numeric_policies_v6"
+      ],
+      "strict_final_accuracy": 0.07142857142857142,
+      "task_accuracy_bootstrap_ci95": [
+        0.125,
+        0.3392857142857143
+      ],
+      "task_mean_accuracy": 0.23214285714285715,
+      "termination_counts": {
+        "eos": 30,
+        "max_output_tokens": 26
+      },
+      "total_generations": 56,
+      "total_output_tokens": {
+        "mean": 1051.4464285714287,
+        "p50": 472.0,
+        "p75": 2048.0,
+        "p90": 2048.0,
+        "p95": 2048.0,
+        "p99": 2048.0
+      },
+      "unclosed_thinking_rate": 0.0,
+      "unique_tasks": 56,
+      "within_task_variation": {
+        "fraction_tasks_with_mixed_correctness": 0.0,
+        "mean_total_token_std": 0.0,
+        "per_task_accuracy": {
+          "dev_id-solver-reasoning-v1.1-algebra-a5712ee28115c3397e1a": 0.0,
+          "dev_id-solver-reasoning-v1.1-algebra-c8d10efffd8ae7d98313": 1.0,
+          "dev_id-solver-reasoning-v1.1-arithmetic-439d872787597b0afa68": 0.0,
+          "dev_id-solver-reasoning-v1.1-arithmetic-5c8572dfd22cd025cd3b": 1.0,
+          "dev_id-solver-reasoning-v1.1-boolean_logic-39bb28ef2b47a65f72d5": 1.0,
+          "dev_id-solver-reasoning-v1.1-boolean_logic-b102c17d4f339e865f8f": 0.0,
+          "dev_id-solver-reasoning-v1.1-counting-335d6cdb8c0442bbb618": 0.0,
+          "dev_id-solver-reasoning-v1.1-counting-3a3eeee47b77a032a05d": 0.0,
+          "dev_id-solver-reasoning-v1.1-ordering-1a6b69d226e139d1367a": 0.0,
+          "dev_id-solver-reasoning-v1.1-ordering-f91affde2990035542ed": 0.0,
+          "dev_id-solver-reasoning-v1.1-sequence-458c81a494fa1f7a0b5a": 1.0,
+          "dev_id-solver-reasoning-v1.1-sequence-95a21ad1527bf97d0b40": 0.0,
+          "dev_id-solver-reasoning-v1.1-state_machine-52ad96d72761a7fcd85a": 0.0,
+          "dev_id-solver-reasoning-v1.1-state_machine-8facd7ad755eca27b173": 0.0,
+          "dev_id-solver-reasoning-v1.1-word_problem-6abb58cf6fe88179d68f": 0.0,
+          "dev_id-solver-reasoning-v1.1-word_problem-c26dfbed84d70c3f7c8e": 0.0,
+          "dev_ood-solver-reasoning-v1.1-algebra-0fe814e141e4944f7540": 0.0,
+          "dev_ood-solver-reasoning-v1.1-algebra-2977c86c167900818131": 0.0,
+          "dev_ood-solver-reasoning-v1.1-arithmetic-0118910493dd5faf86f2": 0.0,
+          "dev_ood-solver-reasoning-v1.1-arithmetic-3df61dc452ae3e268d19": 1.0,
+          "dev_ood-solver-reasoning-v1.1-boolean_logic-26953f4eeea27a5825ee": 0.0,
+          "dev_ood-solver-reasoning-v1.1-boolean_logic-a8b2503b4f900a44a522": 1.0,
+          "dev_ood-solver-reasoning-v1.1-counting-556e05b209ff7a2e0eed": 0.0,
+          "dev_ood-solver-reasoning-v1.1-counting-d6149f543c79c4e97633": 0.0,
+          "dev_ood-solver-reasoning-v1.1-ordering-b65dd002e61c45fc2b95": 0.0,
+          "dev_ood-solver-reasoning-v1.1-ordering-efe182e872896a40dbff": 0.0,
+          "dev_ood-solver-reasoning-v1.1-sequence-0974e7f18e9f078b1c21": 0.0,
+          "dev_ood-solver-reasoning-v1.1-sequence-e2c08cb96d370199fbb4": 0.0,
+          "dev_ood-solver-reasoning-v1.1-state_machine-ca79eeecd56d86fa484e": 0.0,
+          "dev_ood-solver-reasoning-v1.1-state_machine-ced851c472fd2744f89a": 0.0,
+          "dev_ood-solver-reasoning-v1.1-word_problem-1f4bb911378fffe10064": 0.0,
+          "dev_ood-solver-reasoning-v1.1-word_problem-bbd1c165ba4c8ed99126": 0.0,
+          "gsm8k-human-train-00049-75c9ba6c88d37dc0": 1.0,
+          "gsm8k-human-train-00574-4b840a9b156887c2": 1.0,
+          "gsm8k-human-train-01067-8b52959972973d1d": 0.0,
+          "gsm8k-human-train-01155-031c58da0a1ecd59": 1.0,
+          "gsm8k-human-train-01436-1c55179b2b1e7f71": 0.0,
+          "gsm8k-human-train-01763-558c5ee14b6f52c8": 0.0,
+          "gsm8k-human-train-01829-bf0d9ea07337b3c3": 0.0,
+          "gsm8k-human-train-02225-caa013844bc5ee4c": 0.0,
+          "gsm8k-human-train-02323-b93a091525cee4d5": 0.0,
+          "gsm8k-human-train-02688-51010778b8a45e8a": 0.0,
+          "gsm8k-human-train-03358-de58466b661143fc": 0.0,
+          "gsm8k-human-train-04248-3740e6bdcbcdaee0": 0.0,
+          "gsm8k-human-train-04293-13dc4f5ed9913f3a": 0.0,
+          "gsm8k-human-train-04658-db51803a5bac10c6": 0.0,
+          "gsm8k-human-train-04845-3f0632a6928c4dd8": 1.0,
+          "gsm8k-human-train-05111-a9032f4c6275dd3a": 0.0,
+          "gsm8k-human-train-05193-9d7020978f72a437": 1.0,
+          "gsm8k-human-train-05480-eb20af8d251a12b6": 0.0,
+          "gsm8k-human-train-06040-527ee1b70e35e705": 1.0,
+          "gsm8k-human-train-06386-a6dcb54fda8fed82": 1.0,
+          "gsm8k-human-train-07128-0e0476ae5992699d": 0.0,
+          "gsm8k-human-train-07145-a534993b3b3288de": 0.0,
+          "gsm8k-human-train-07290-2749705acc896e5c": 0.0,
+          "gsm8k-human-train-07360-cbeaa0fcb6338a15": 0.0
+        },
+        "tasks_with_mixed_correctness": 0
+      }
+    },
+    "thinking": {
+      "accuracy": 0.05357142857142857,
+      "accuracy_bootstrap_ci95": [
+        0.0,
+        0.10714285714285714
+      ],
+      "accuracy_over_median_reasoning_tokens": 2.6157924107142856e-05,
+      "accuracy_unit": "one_trajectory_per_task",
+      "accuracy_wilson_ci95": [
+        0.018385781382109126,
+        0.14607309068821533
+      ],
+      "aggregate_output_tokens_per_second": 37.39515281812215,
+      "backends": [
+        "torch-cuda"
+      ],
+      "by_family": {
+        "algebra": {
+          "accuracy": 0.25,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 1653.25,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "arithmetic": {
+          "accuracy": 0.25,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 1973.75,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "boolean_logic": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 2048.0,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "counting": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 2048.0,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "external_math_word_problem": {
+          "accuracy": 0.041666666666666664,
+          "n": 24,
+          "reasoning_tokens": {
+            "mean": 1981.125,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 24,
+          "unique_tasks": 24
+        },
+        "ordering": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 2048.0,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "sequence": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 2048.0,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "state_machine": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 2048.0,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        },
+        "word_problem": {
+          "accuracy": 0.0,
+          "n": 4,
+          "reasoning_tokens": {
+            "mean": 2048.0,
+            "p50": 2048.0,
+            "p75": 2048.0,
+            "p90": 2048.0,
+            "p95": 2048.0,
+            "p99": 2048.0
+          },
+          "total_generations": 4,
+          "unique_tasks": 4
+        }
+      },
+      "candidate_conclusion_found": 26,
+      "candidate_correct_then_wrong_final": 0,
+      "device_names": [
+        "NVIDIA RTX 2000 Ada Generation"
+      ],
+      "device_peak_bytes": 1692401664,
+      "device_peak_method": [
+        "torch.cuda.max_memory_reserved"
+      ],
+      "excessive_reasoning_rate": {
+        "1024": 0.9642857142857143,
+        "2048": 0.0,
+        "4096": 0.0,
+        "512": 0.9642857142857143
+      },
+      "final_tokens": {
+        "mean": 1.5178571428571428,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.5,
+        "p99": 37.65000000000022
+      },
+      "format_applicable_generations": 56,
+      "format_compliance_rate": 0.03571428571428571,
+      "format_meta_density": {
+        "mean": 0.09882882841117555,
+        "p50": 0.08352320331409421,
+        "p75": 0.1471271642894858,
+        "p90": 0.21284331997496103,
+        "p95": 0.2450567612135992,
+        "p99": 0.2994451328258592
+      },
+      "generation_error_count": 0,
+      "latency_s": {
+        "mean": 53.14764443885723,
+        "p50": 51.91339606849988,
+        "p75": 58.723621925750194,
+        "p90": 63.64051494400019,
+        "p95": 66.1663736715002,
+        "p99": 67.64709115915034
+      },
+      "lexical_redundancy_density": {
+        "mean": 0.07765225945871967,
+        "p50": 0.016804943762562544,
+        "p75": 0.0635125302155789,
+        "p90": 0.278950478032012,
+        "p95": 0.46661944142547923,
+        "p99": 0.4852817235375934
+      },
+      "longest_repeated_span_words": {
+        "mean": 18.178571428571427,
+        "p50": 13.0,
+        "p75": 21.0,
+        "p90": 34.5,
+        "p95": 45.0,
+        "p99": 60.65000000000005
+      },
+      "loop_rate": 0.0,
+      "max_output_rate": 0.9464285714285714,
+      "mlx_peak_bytes": null,
+      "n": 56,
+      "output_loop_rate": 0.0,
+      "reasoning_tokens": {
+        "mean": 1985.8392857142858,
+        "p50": 2048.0,
+        "p75": 2048.0,
+        "p90": 2048.0,
+        "p95": 2048.0,
+        "p99": 2048.0
+      },
+      "repetition_density": {
+        "mean": 0.10985431384702456,
+        "p50": 0.0796300700431945,
+        "p75": 0.13797432589480868,
+        "p90": 0.27120325098644704,
+        "p95": 0.3411194239626354,
+        "p99": 0.3847611738024118
+      },
+      "rss_peak_observed_bytes": 2679164928,
+      "scoring_versions": [
+        "terminal_numeric_policies_v6"
+      ],
+      "strict_final_accuracy": 0.03571428571428571,
+      "task_accuracy_bootstrap_ci95": [
+        0.0,
+        0.10714285714285714
+      ],
+      "task_mean_accuracy": 0.05357142857142857,
+      "termination_counts": {
+        "eos": 3,
+        "max_output_tokens": 53
+      },
+      "total_generations": 56,
+      "total_output_tokens": {
+        "mean": 1987.4642857142858,
+        "p50": 2048.0,
+        "p75": 2048.0,
+        "p90": 2048.0,
+        "p95": 2048.0,
+        "p99": 2048.0
+      },
+      "unclosed_thinking_rate": 0.9464285714285714,
+      "unique_tasks": 56,
+      "within_task_variation": {
+        "fraction_tasks_with_mixed_correctness": 0.0,
+        "mean_total_token_std": 0.0,
+        "per_task_accuracy": {
+          "dev_id-solver-reasoning-v1.1-algebra-a5712ee28115c3397e1a": 0.0,
+          "dev_id-solver-reasoning-v1.1-algebra-c8d10efffd8ae7d98313": 0.0,
+          "dev_id-solver-reasoning-v1.1-arithmetic-439d872787597b0afa68": 0.0,
+          "dev_id-solver-reasoning-v1.1-arithmetic-5c8572dfd22cd025cd3b": 0.0,
+          "dev_id-solver-reasoning-v1.1-boolean_logic-39bb28ef2b47a65f72d5": 0.0,
+          "dev_id-solver-reasoning-v1.1-boolean_logic-b102c17d4f339e865f8f": 0.0,
+          "dev_id-solver-reasoning-v1.1-counting-335d6cdb8c0442bbb618": 0.0,
+          "dev_id-solver-reasoning-v1.1-counting-3a3eeee47b77a032a05d": 0.0,
+          "dev_id-solver-reasoning-v1.1-ordering-1a6b69d226e139d1367a": 0.0,
+          "dev_id-solver-reasoning-v1.1-ordering-f91affde2990035542ed": 0.0,
+          "dev_id-solver-reasoning-v1.1-sequence-458c81a494fa1f7a0b5a": 0.0,
+          "dev_id-solver-reasoning-v1.1-sequence-95a21ad1527bf97d0b40": 0.0,
+          "dev_id-solver-reasoning-v1.1-state_machine-52ad96d72761a7fcd85a": 0.0,
+          "dev_id-solver-reasoning-v1.1-state_machine-8facd7ad755eca27b173": 0.0,
+          "dev_id-solver-reasoning-v1.1-word_problem-6abb58cf6fe88179d68f": 0.0,
+          "dev_id-solver-reasoning-v1.1-word_problem-c26dfbed84d70c3f7c8e": 0.0,
+          "dev_ood-solver-reasoning-v1.1-algebra-0fe814e141e4944f7540": 0.0,
+          "dev_ood-solver-reasoning-v1.1-algebra-2977c86c167900818131": 1.0,
+          "dev_ood-solver-reasoning-v1.1-arithmetic-0118910493dd5faf86f2": 0.0,
+          "dev_ood-solver-reasoning-v1.1-arithmetic-3df61dc452ae3e268d19": 1.0,
+          "dev_ood-solver-reasoning-v1.1-boolean_logic-26953f4eeea27a5825ee": 0.0,
+          "dev_ood-solver-reasoning-v1.1-boolean_logic-a8b2503b4f900a44a522": 0.0,
+          "dev_ood-solver-reasoning-v1.1-counting-556e05b209ff7a2e0eed": 0.0,
+          "dev_ood-solver-reasoning-v1.1-counting-d6149f543c79c4e97633": 0.0,
+          "dev_ood-solver-reasoning-v1.1-ordering-b65dd002e61c45fc2b95": 0.0,
+          "dev_ood-solver-reasoning-v1.1-ordering-efe182e872896a40dbff": 0.0,
+          "dev_ood-solver-reasoning-v1.1-sequence-0974e7f18e9f078b1c21": 0.0,
+          "dev_ood-solver-reasoning-v1.1-sequence-e2c08cb96d370199fbb4": 0.0,
+          "dev_ood-solver-reasoning-v1.1-state_machine-ca79eeecd56d86fa484e": 0.0,
+          "dev_ood-solver-reasoning-v1.1-state_machine-ced851c472fd2744f89a": 0.0,
+          "dev_ood-solver-reasoning-v1.1-word_problem-1f4bb911378fffe10064": 0.0,
+          "dev_ood-solver-reasoning-v1.1-word_problem-bbd1c165ba4c8ed99126": 0.0,
+          "gsm8k-human-train-00049-75c9ba6c88d37dc0": 0.0,
+          "gsm8k-human-train-00574-4b840a9b156887c2": 0.0,
+          "gsm8k-human-train-01067-8b52959972973d1d": 0.0,
+          "gsm8k-human-train-01155-031c58da0a1ecd59": 0.0,
+          "gsm8k-human-train-01436-1c55179b2b1e7f71": 0.0,
+          "gsm8k-human-train-01763-558c5ee14b6f52c8": 0.0,
+          "gsm8k-human-train-01829-bf0d9ea07337b3c3": 0.0,
+          "gsm8k-human-train-02225-caa013844bc5ee4c": 0.0,
+          "gsm8k-human-train-02323-b93a091525cee4d5": 0.0,
+          "gsm8k-human-train-02688-51010778b8a45e8a": 0.0,
+          "gsm8k-human-train-03358-de58466b661143fc": 0.0,
+          "gsm8k-human-train-04248-3740e6bdcbcdaee0": 0.0,
+          "gsm8k-human-train-04293-13dc4f5ed9913f3a": 0.0,
+          "gsm8k-human-train-04658-db51803a5bac10c6": 0.0,
+          "gsm8k-human-train-04845-3f0632a6928c4dd8": 0.0,
+          "gsm8k-human-train-05111-a9032f4c6275dd3a": 0.0,
+          "gsm8k-human-train-05193-9d7020978f72a437": 0.0,
+          "gsm8k-human-train-05480-eb20af8d251a12b6": 0.0,
+          "gsm8k-human-train-06040-527ee1b70e35e705": 0.0,
+          "gsm8k-human-train-06386-a6dcb54fda8fed82": 1.0,
+          "gsm8k-human-train-07128-0e0476ae5992699d": 0.0,
+          "gsm8k-human-train-07145-a534993b3b3288de": 0.0,
+          "gsm8k-human-train-07290-2749705acc896e5c": 0.0,
+          "gsm8k-human-train-07360-cbeaa0fcb6338a15": 0.0
+        },
+        "tasks_with_mixed_correctness": 0
+      }
+    }
+  },
+  "record_digest": "953a13c8441619a56e86d4fc0af40a23364855415f5596fdaa53db04b156b5ef",
+  "records": 112,
+  "resource_contract": {
+    "batch_jobs_max": 4,
+    "config": {
+      "admission_free_vram_bytes": 8589934592,
+      "device_index": 0,
+      "device_poll_s": 1,
+      "max_process_rss_bytes": 6442450944,
+      "max_start_swap_used_bytes": 2147483648,
+      "max_swap_out_delta_bytes": 536870912,
+      "max_swap_used_growth_bytes": 134217728,
+      "max_training_wall_s": 600,
+      "min_available_ram_bytes": 8589934592,
+      "min_free_vram_bytes": 4294967296,
+      "name": "stock-dev-inference-cuda-supervised",
+      "training_admission_ram_bytes": 8589934592,
+      "workload": "inference_only_cuda"
+    },
+    "config_hash": "03322316cb737d63afe35e4845aa4cf80843a2da57a40fcbf03a6c7bd94ee8d8",
+    "execution_overlay_hash": "8fd4ff38a90906ac09f493f03c96660abce3c7a16b1024cf5420464d3447eab4",
+    "frozen_protocol_unchanged": true,
+    "profile_path": "configs/evaluation/stock-dev-cuda-supervised.yaml"
+  },
+  "run": "runs/cuda-stock-dev-v1",
+  "slices": {
+    "nonthinking:gsm8k_within_source_dev": {
+      "accuracy": 0.2916666666666667,
+      "cap_rate": 0.25,
+      "correct_natural_eos": 7,
+      "device_peak_bytes": 1671430144,
+      "eos_rate": 0.75,
+      "latency_s_median": 6.976359417499907,
+      "n": 24,
+      "output_tokens_per_second_mean": 33.68753314340906,
+      "parse_status": {
+        "complete": 24
+      },
+      "reasoning_tokens_median": 0.0,
+      "rss_peak_observed_bytes": 2682003456,
+      "termination": {
+        "eos": 18,
+        "max_output_tokens": 6
+      },
+      "total_tokens_mean": 668.25,
+      "total_tokens_median": 278.0,
+      "unclosed_thinking": 0
+    },
+    "nonthinking:procedural_retention_domain_shift": {
+      "accuracy": 0.1875,
+      "cap_rate": 0.625,
+      "correct_natural_eos": 6,
+      "device_peak_bytes": 1669332992,
+      "eos_rate": 0.375,
+      "latency_s_median": 47.66527621350019,
+      "n": 32,
+      "output_tokens_per_second_mean": 32.92829484623325,
+      "parse_status": {
+        "complete": 32
+      },
+      "reasoning_tokens_median": 0.0,
+      "rss_peak_observed_bytes": 2656382976,
+      "termination": {
+        "eos": 12,
+        "max_output_tokens": 20
+      },
+      "total_tokens_mean": 1338.84375,
+      "total_tokens_median": 2048.0,
+      "unclosed_thinking": 0
+    },
+    "thinking:gsm8k_within_source_dev": {
+      "accuracy": 0.041666666666666664,
+      "cap_rate": 0.9583333333333334,
+      "correct_natural_eos": 1,
+      "device_peak_bytes": 1669332992,
+      "eos_rate": 0.041666666666666664,
+      "latency_s_median": 51.70146049499999,
+      "n": 24,
+      "output_tokens_per_second_mean": 38.48979955515881,
+      "parse_status": {
+        "complete": 1,
+        "unclosed_thinking": 23
+      },
+      "reasoning_tokens_median": 2048.0,
+      "rss_peak_observed_bytes": 2667663360,
+      "termination": {
+        "eos": 1,
+        "max_output_tokens": 23
+      },
+      "total_tokens_mean": 1981.3333333333333,
+      "total_tokens_median": 2048.0,
+      "unclosed_thinking": 23
+    },
+    "thinking:procedural_retention_domain_shift": {
+      "accuracy": 0.0625,
+      "cap_rate": 0.9375,
+      "correct_natural_eos": 2,
+      "device_peak_bytes": 1692401664,
+      "eos_rate": 0.0625,
+      "latency_s_median": 52.130249236500276,
+      "n": 32,
+      "output_tokens_per_second_mean": 37.37582039177541,
+      "parse_status": {
+        "complete": 2,
+        "unclosed_thinking": 30
+      },
+      "reasoning_tokens_median": 2048.0,
+      "rss_peak_observed_bytes": 2679164928,
+      "termination": {
+        "eos": 2,
+        "max_output_tokens": 30
+      },
+      "total_tokens_mean": 1992.0625,
+      "total_tokens_median": 2048.0,
+      "unclosed_thinking": 30
+    }
+  }
+}

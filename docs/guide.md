@@ -21,10 +21,102 @@ and remaining gates. During the current safety-restricted stage, use the supervi
 smoke and bounded DEV driver below for model execution. Historical bare model
 commands in this guide describe interfaces and cannot bypass admission/monitoring.
 
-## Install and validate
+## Windows workstation: WSL2 Ubuntu (active path)
+
+Native Windows is not a validated target. Use WSL2 Ubuntu for git, uv, Python,
+tests and model jobs. Keep Zed on Windows and open the distro checkout
+(`projects: open wsl`, pick the distro, then `~/src/LeanQwen`); confirm the
+integrated terminal is inside that distro and repository.
+
+```powershell
+wsl --install -d Ubuntu      # only when no Ubuntu distro exists
+wsl -l -v                    # expect VERSION 2
+```
+
+Inside the distro (Linux filesystem, never `/mnt/c` for the checkout or cache):
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+git clone https://github.com/lukifer23/LeanQwen.git ~/src/LeanQwen
+cd ~/src/LeanQwen
+uv python install 3.12
+uv sync --frozen
+uv run --frozen ruff check qwenlean scripts tests
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 uv run --frozen pytest -q -m 'not local_tokenizer and not mlx'
+uv run --frozen python scripts/check_tokenizer_setup.py --fetch
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 uv run --frozen pytest -q -m local_tokenizer
+```
+
+The Windows NVIDIA driver provides the WSL GPU; do not install a Linux display
+driver. `nvidia-smi` may live at `/usr/lib/wsl/lib/nvidia-smi`. The CUDA extra is
+an explicit, TRL-free stack:
+
+```bash
+uv sync --frozen --extra cuda
+uv run --frozen --extra cuda python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_bf16_supported())"
+```
+
+## Restore or rebuild the pinned artifacts
+
+```bash
+uv run --frozen python scripts/bootstrap_artifacts.py check
+uv run --frozen python scripts/bootstrap_artifacts.py fetch   # pinned GSM8K + metadata/tokenizer
+uv run --frozen python scripts/bootstrap_artifacts.py build   # candidate corpus + 56-task DEV
+uv run --frozen python scripts/bootstrap_artifacts.py check   # stock cohort must read ready
+```
+
+`check` reports stock DEV readiness and training readiness independently. Training
+additionally requires the archived publisher QA file at
+`data/raw/external-permissions-20261012/gsm8k-human-qa-paper.html` with the
+recorded SHA-256. The live HTML at the same URL hashes differently and is refused;
+keep the old hash, manifest and report intact and do not substitute a new file.
+Once the exact archive is restored:
+
+```bash
+uv run --frozen python scripts/bootstrap_artifacts.py approve \
+  --published-human-qa data/raw/external-permissions-20261012/gsm8k-human-qa-paper.html
+```
+
+The bootstrap stages every output, verifies the tracked identities and refuses to
+overwrite existing evidence. It regenerates the 768-row candidate corpus, the
+32-task procedural retention cohort, the 56-task frozen DEV protocol, and (with
+approval) the 768-row TRAIN pool plus the eight-row smoke subset. Weights are
+fetched separately (`fetch --weights`) and only for authorized model work.
+
+## CUDA stock baseline
+
+```bash
+uv run --frozen --extra cuda python scripts/preflight_cuda.py --check-only
+uv run --frozen --extra cuda python scripts/preflight_cuda.py --output reports/cuda-preflight-<new>.json
+
+# bounded qualification: first two frozen tasks in both templates (four jobs)
+uv run --frozen --extra cuda python scripts/phase4_dev.py \
+  --cohort data/generated/external-human-v1-frozen-dev \
+  --output runs/cuda-qualification-<new> \
+  --resource-profile configs/evaluation/stock-dev-cuda-supervised.yaml \
+  --overlay configs/evaluation/stock-dev-cuda-overlay.yaml \
+  --qualify 2 --batch-jobs 4
+
+# full frozen cohort: 112 jobs, serial supervised batches, stop at first failure
+uv run --frozen --extra cuda python scripts/phase4_dev.py \
+  --cohort data/generated/external-human-v1-frozen-dev \
+  --output runs/cuda-stock-dev-<new> \
+  --resource-profile configs/evaluation/stock-dev-cuda-supervised.yaml \
+  --overlay configs/evaluation/stock-dev-cuda-overlay.yaml \
+  --batch-jobs 4 --serial-invocations 28
+```
+
+`--inspect` prints a saved-job inventory without loading a model. An interrupted
+or failed attempt is preserved; resuming it requires an explicit
+`--retry-failed`, which allocates a new unique attempt instead of regenerating a
+durable sample. The final report is published only after the watchdog exits
+cleanly, and the frozen protocol, prompts, sampler, seed and cap are unchanged by
+the device overlay.
+
+## Apple Silicon MLX (historical path)
 
 Use Apple Silicon macOS, Python 3.12 and uv. The default project dependencies
-include MLX and are not a ready-to-install CUDA environment.
+include MLX on that platform.
 
 ```bash
 uv sync --frozen
@@ -108,7 +200,8 @@ appearances do not prove the model had reached a reliable solution.
 
 The Phase 2 candidate and SFT interfaces described below are implemented but have
 not yet completed real model validation. Trajectory compression, preference
-optimization, adaptive budgets and a CUDA backend remain unimplemented. No
+optimization and adaptive budgets remain unimplemented. CUDA stock inference is
+implemented for the WSL2 workstation; CUDA training is not yet implemented. No
 trained checkpoint or training improvement is currently claimed. The optional exact-cycle guard
 exists but remains experimental; enabling `loop_guard.enabled` changes termination
 and needs real false-positive inspection before use as a default.
