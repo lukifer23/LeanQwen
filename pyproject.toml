@@ -8,10 +8,13 @@ version = "0.1.0"
 description = "Measure and reduce redundant reasoning without sacrificing accuracy"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
-dependencies = ["mlx-lm>=0.31; sys_platform == 'darwin' and platform_machine == 'arm64'", "PyYAML>=6", "psutil>=7", "numpy>=2", "matplotlib>=3.10", "transformers>=5.18"]
+dependencies = ["Jinja2>=3.1", "mlx-lm>=0.31; sys_platform == 'darwin' and platform_machine == 'arm64'", "PyYAML>=6", "psutil>=7", "numpy>=2", "matplotlib>=3.10", "transformers>=5.18"]
 
 [project.optional-dependencies]
 semantic = ["sentence-transformers>=5"]
+# Explicit CUDA stack for the workstation backend: no TRL, no quantization,
+# no third-party kernels. Resolved versions are recorded by the preflight.
+cuda = ["torch>=2.14,<2.15", "peft>=0.21"]
 compat = ["torch>=2.8", "peft>=0.18", "trl>=0.24"]
 
 [dependency-groups]

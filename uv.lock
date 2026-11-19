@@ -1061,6 +1061,7 @@ name = "qwenlean"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "jinja2" },
     { name = "matplotlib" },
     { name = "mlx-lm", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'" },
     { name = "numpy" },
@@ -1075,6 +1076,10 @@ compat = [
     { name = "torch" },
     { name = "trl" },
 ]
+cuda = [
+    { name = "peft" },
+    { name = "torch" },
+]
 semantic = [
     { name = "sentence-transformers" },
 ]
@@ -1087,18 +1092,21 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "jinja2", specifier = ">=3.1" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "mlx-lm", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'", specifier = ">=0.31" },
     { name = "numpy", specifier = ">=2" },
     { name = "peft", marker = "extra == 'compat'", specifier = ">=0.18" },
+    { name = "peft", marker = "extra == 'cuda'", specifier = ">=0.21" },
     { name = "psutil", specifier = ">=7" },
     { name = "pyyaml", specifier = ">=6" },
     { name = "sentence-transformers", marker = "extra == 'semantic'", specifier = ">=5" },
     { name = "torch", marker = "extra == 'compat'", specifier = ">=2.8" },
+    { name = "torch", marker = "extra == 'cuda'", specifier = ">=2.14,<2.15" },
     { name = "transformers", specifier = ">=5.18" },
     { name = "trl", marker = "extra == 'compat'", specifier = ">=0.24" },
 ]
-provides-extras = ["semantic", "compat"]
+provides-extras = ["semantic", "cuda", "compat"]
 
 [package.metadata.requires-dev]
 dev = [

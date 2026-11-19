@@ -24,3 +24,22 @@ jobs:
         env:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
+  tokenizer:
+    # Packaging regression gate: transformers 5.18.0 does not declare jinja2,
+    # so the weight-free default job cannot exercise real chat templates.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: '3.12'
+      - run: uv sync --frozen
+      - run: uv run --frozen python scripts/check_tokenizer_setup.py --fetch
+      - run: uv run --frozen pytest -q -m 'local_tokenizer'
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'

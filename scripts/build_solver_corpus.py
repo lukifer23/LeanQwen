@@ -1,4 +1,12 @@
-"""CPU-only reproducible solver corpus; no TEST inference or model initialization."""
+"""CPU-only reproducible solver corpus; no TEST inference or model initialization.
+
+Two routes are explicit:
+
+* ``build_tasks`` emits evaluation stimuli only (DEV namespaces), never solver
+  target files. It is the fresh-clone route used by the bootstrap.
+* ``build`` is the historical target-generation reproduction and requires
+  ``--historical-reproduction``. Its output is excluded from current SFT.
+"""
 
 import argparse
 import copy
@@ -81,6 +89,77 @@ def distribution(values):
             'values': values}
 
 
+def task_sets(per_family):
+    """Rebuild the frozen procedural recipe: 64 TRAIN generator items per family.
+
+    The TRAIN items only select structural complexity; only DEV stimuli are
+    emitted by ``build_tasks``.
+    """
+    train = generate('train', per_family)
+    selected = []
+    for family in FAMILIES:
+        tasks = sorted([t for t in train if t['family'] == family], key=lambda t: t['structural_complexity'])
+        selected.extend([tasks[0], tasks[min(1, len(tasks)-1)], tasks[len(tasks)//2], tasks[-1]])
+    dev_id = [id_holdout(t, i) for i, t in enumerate(selected)]
+    dev_ood_all = generate('dev_ood', 16)
+    dev_ood = []
+    for family in FAMILIES:
+        tasks = sorted([t for t in dev_ood_all if t['family'] == family], key=lambda t: t['structural_complexity'])
+        dev_ood.extend([tasks[0], tasks[1], tasks[len(tasks)//2], tasks[-1]])
+    validate_task_sets(train, dev_id, dev_ood)
+    return train, dev_id, dev_ood
+
+
+def validate_task_sets(train, dev_id, dev_ood):
+    train_structures = {r['structural_fingerprint'] for r in train}
+    if len(train_structures) != len(train):
+        raise ValueError('Duplicate normalized TRAIN structure')
+    if len({r['response_structure_fingerprint'] for r in train}) != len(train):
+        raise ValueError('Duplicate TRAIN solver response structure')
+    if any(r['structural_fingerprint'] in train_structures for r in dev_ood):
+        raise ValueError('Structural OOD leak')
+    if any(r['structural_fingerprint'] not in train_structures for r in dev_id):
+        raise ValueError('ID holdout does not share TRAIN structures')
+    pools = train+dev_id+dev_ood
+    if len({r['semantic_fingerprint'] for r in pools}) != len(pools) or len({r['prompt'] for r in pools}) != len(pools):
+        raise ValueError('Semantic/prompt contamination')
+    historical = [r for p in Path('data/splits').rglob('*.jsonl') for r in read_jsonl(p)]
+    historical_prompts = {r.get('body', r['prompt']) for r in historical}
+    if any(r['body'] in historical_prompts for r in pools):
+        raise ValueError('Historical split prompt contamination')
+    return {'passed': True, 'train_structure_duplicates': 0, 'semantic_duplicates': 0,
+            'train_response_structure_duplicates': 0,
+            'exact_prompt_duplicates': 0, 'ood_structure_overlap': 0,
+            'id_structure_overlap_expected': len(dev_id), 'historical_prompt_overlap': 0,
+            'test_model_or_target_use': False,
+            'limitation': 'Normalized shape uniqueness does not prove conceptual diversity; word baskets and ordering transitive edges may share algorithms. ID intentionally shares topology.'}
+
+
+def build_tasks(output, per_family):
+    """Evaluation stimuli only; no solver target file is written."""
+    output = Path(output)
+    if output.exists():
+        raise ValueError('Refuse to overwrite existing task corpus')
+    with model_process_lock():
+        train, dev_id, dev_ood = task_sets(per_family)
+        output.mkdir(parents=True)
+        for name, tasks in [('dev-id', dev_id), ('dev-ood', dev_ood)]:
+            # Remove proof from evaluation stimuli; never pass expected derivations to Qwen.
+            write_jsonl(output/f'{name}.jsonl', [{k: v for k, v in t.items() if k != 'proof'} for t in tasks])
+        manifest = {'status': 'task_only_frozen_recipe', 'dataset_version': VERSION,
+                    'generator_recipe': {'namespace': 'train', 'per_family': per_family},
+                    'dev_hashes': {'id': digest(dev_id), 'ood': digest(dev_ood)},
+                    'source_hashes': source_hashes(), 'model_revision': REVISION,
+                    'generator_version': GENERATOR_VERSION, 'solver_version': SOLVER_VERSION,
+                    'task_count': len(dev_id)+len(dev_ood),
+                    'selection_rule': 'First, second, midpoint and last structural complexity per family; '
+                                      '16 OOD generator items per family; proof stripped from stimuli',
+                    'training_targets_emitted': False, 'test_used': False,
+                    'scope': 'Evaluation stimuli for the historical retention cohort only.'}
+        write_json(output/'manifest.json', manifest)
+        return manifest
+
+
 def build(output, per_family, historical_reproduction=False):
     if historical_reproduction is not True:
         raise ValueError('Solver target generation is no longer the primary teacher route; only explicit historical reproduction is enabled')
@@ -89,51 +168,18 @@ def build(output, per_family, historical_reproduction=False):
         raise ValueError('Refuse to overwrite existing corpus')
     with model_process_lock():
         output.mkdir(parents=True)
-        train = generate('train', per_family)
-        # Two simple and two more dependent problems/family for each DEV namespace.
-        selected = []
-        for family in FAMILIES:
-            tasks = sorted([t for t in train if t['family'] == family], key=lambda t: t['structural_complexity'])
-            selected.extend([tasks[0], tasks[min(1, len(tasks)-1)], tasks[len(tasks)//2], tasks[-1]])
-        dev_id = [id_holdout(t, i) for i, t in enumerate(selected)]
-        dev_ood_all = generate('dev_ood', 16)
-        dev_ood = []
-        for family in FAMILIES:
-            tasks = sorted([t for t in dev_ood_all if t['family'] == family], key=lambda t: t['structural_complexity'])
-            dev_ood.extend([tasks[0], tasks[1], tasks[len(tasks)//2], tasks[-1]])
-        # TEST generator metadata only. No proof/answer/tokenized TEST pool is emitted.
-        train_structures = {r['structural_fingerprint'] for r in train}
-        if len(train_structures) != len(train):
-            raise ValueError('Duplicate normalized TRAIN structure')
-        if len({r['response_structure_fingerprint'] for r in train}) != len(train):
-            raise ValueError('Duplicate TRAIN solver response structure')
-        if any(r['structural_fingerprint'] in train_structures for r in dev_ood):
-            raise ValueError('Structural OOD leak')
-        if any(r['structural_fingerprint'] not in train_structures for r in dev_id):
-            raise ValueError('ID holdout does not share TRAIN structures')
-        pools = train+dev_id+dev_ood
-        if len({r['semantic_fingerprint'] for r in pools}) != len(pools) or len({r['prompt'] for r in pools}) != len(pools):
-            raise ValueError('Semantic/prompt contamination')
-        historical = [r for p in Path('data/splits').rglob('*.jsonl') for r in read_jsonl(p)]
-        historical_prompts = {r.get('body', r['prompt']) for r in historical}
-        if any(r['body'] in historical_prompts for r in pools):
-            raise ValueError('Historical split prompt contamination')
+        train, dev_id, dev_ood = task_sets(per_family)
+        checks = validate_task_sets(train, dev_id, dev_ood)
         tokenizer = pinned_tokenizer()
         contract = tokenizer_contract(tokenizer)
         rows = [tokenize_task(t, tokenizer, contract) for t in train]
         write_jsonl(output/'solver-records.jsonl', train)
         write_jsonl(output/'train.jsonl', rows)
         for name, tasks in [('dev-id', dev_id), ('dev-ood', dev_ood)]:
-            # Remove proof from evaluation stimuli; never pass expected derivations to Qwen.
             clean = [{k: v for k, v in t.items() if k != 'proof'} for t in tasks]
             write_jsonl(output/f'{name}.jsonl', clean)
         lengths = [len(r['prompt_token_ids'])+len(r['target_token_ids']) for r in rows]
-        checks = {'passed': True, 'train_structure_duplicates': 0, 'semantic_duplicates': 0,
-                  'train_response_structure_duplicates': 0,
-                  'exact_prompt_duplicates': 0, 'ood_structure_overlap': 0,
-                  'id_structure_overlap_expected': len(dev_id), 'historical_prompt_overlap': 0,
-                  'test_model_or_target_use': False,
-                  'limitation': 'Normalized shape uniqueness does not prove conceptual diversity; word baskets and ordering transitive edges may share algorithms. ID intentionally shares topology.'}
+        train_structures = {r['structural_fingerprint'] for r in train}
         manifest = {'status': 'historical_reproduction_only', 'dataset_version': VERSION,
             'dataset_hash': digest(rows), 'solver_records_path': str(output/'solver-records.jsonl'),
             'solver_records_hash': digest(train), 'generator_recipe': {'namespace': 'train', 'per_family': per_family},
@@ -169,6 +215,15 @@ if __name__ == '__main__':
     p.add_argument('--output', required=True)
     p.add_argument('--per-family', type=int, default=64)
     p.add_argument('--historical-reproduction', action='store_true')
+    p.add_argument('--tasks-only', action='store_true',
+                   help='Emit evaluation stimuli only; never solver training targets')
     a = p.parse_args()
-    report = build(a.output, a.per_family, a.historical_reproduction)
-    print(json.dumps({k: report[k] for k in ('distinct_train_problems', 'family_distribution', 'difficulty_distribution', 'sequence_fit_counts')}))
+    if a.tasks_only and a.historical_reproduction:
+        p.error('Choose either --tasks-only or --historical-reproduction')
+    if a.tasks_only:
+        report = build_tasks(a.output, a.per_family)
+        print(json.dumps({'status': report['status'], 'task_count': report['task_count'],
+                          'dev_hashes': report['dev_hashes']}))
+    else:
+        report = build(a.output, a.per_family, a.historical_reproduction)
+        print(json.dumps({k: report[k] for k in ('distinct_train_problems', 'family_distribution', 'difficulty_distribution', 'sequence_fit_counts')}))

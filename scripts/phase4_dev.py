@@ -42,7 +42,7 @@ def validate_resource_profile(profile, protocol):
     return profile
 
 
-def freeze(corpus, destination):
+def freeze(corpus, destination, corpus_binding=None):
     destination = Path(destination)
     if destination.exists():
         raise ValueError('Refuse to change frozen cohort')
@@ -62,11 +62,29 @@ def freeze(corpus, destination):
         if not thinking:
             config['sampling'] = yaml.safe_load(Path('configs/nonthinking.yaml').read_text())['sampling']
         configs[name] = config
+    if corpus_binding:
+        # Task-only corpora cannot reproduce the historical target manifest hash.
+        # Bind explicitly to the tracked historical manifest after checking that
+        # the regenerated recipe identity agrees with it.
+        from qwenlean.artifacts import SOLVER_MANIFEST_HASH
+
+        binding = json.loads(Path(corpus_binding).read_text())
+        regenerated = json.loads((Path(corpus)/'manifest.json').read_text())
+        if digest(binding) != SOLVER_MANIFEST_HASH:
+            raise ValueError('Corpus binding is not the tracked historical solver manifest')
+        if (binding.get('dev_hashes') != regenerated.get('dev_hashes')
+                or binding.get('generator_recipe') != regenerated.get('generator_recipe')
+                or binding.get('source_hashes') != regenerated.get('source_hashes')
+                or regenerated.get('training_targets_emitted') is not False):
+            raise ValueError('Regenerated task recipe does not match the historical corpus')
+        corpus_manifest_hash = digest(binding)
+    else:
+        corpus_manifest_hash = digest(json.loads((Path(corpus)/'manifest.json').read_text()))
     destination.mkdir(parents=True)
     write_jsonl(destination/'tasks.jsonl', tasks)
     write_json(destination/'protocol.json', {'status': 'frozen_before_training', 'task_hash': digest(tasks),
         'task_count': len(tasks), 'configs': configs, 'configs_hash': digest(configs),
-        'corpus_manifest_hash': digest(json.loads((Path(corpus)/'manifest.json').read_text())),
+        'corpus_manifest_hash': corpus_manifest_hash,
         'one_seed_limitation': 'Task-cluster paired comparisons; one replicate cannot estimate sampler variance.',
         'test_used': False, 'selection_rule': 'First and last structural complexity within each family/holdout; no model outcomes used'})
 
@@ -204,6 +222,8 @@ if __name__ == '__main__':
     p.add_argument('--output')
     p.add_argument('--adapter')
     p.add_argument('--freeze', action='store_true')
+    p.add_argument('--corpus-binding',
+                   help='Tracked historical solver manifest for a task-only corpus')
     p.add_argument('--inspect', action='store_true', help='CPU-only saved-job inventory; no model loading')
     p.add_argument('--retry-failed', action='store_true')
     p.add_argument('--batch-jobs', type=int, default=2)
@@ -219,7 +239,7 @@ if __name__ == '__main__':
         print(json.dumps(outcome, indent=2))
         raise SystemExit(0 if outcome['status'] == 'complete' else 2)
     if a.freeze:
-        freeze(a.corpus, a.cohort)
+        freeze(a.corpus, a.cohort, a.corpus_binding)
     elif a.inspect:
         print(json.dumps(inspect_cohort(a.cohort, a.output, a.adapter)[0], indent=2))
     else:
