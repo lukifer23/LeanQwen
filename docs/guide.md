@@ -66,16 +66,25 @@ uv run --frozen python scripts/bootstrap_artifacts.py check   # stock cohort mus
 ```
 
 `check` reports stock DEV readiness and training readiness independently. Training
-additionally requires the archived publisher QA file at
-`data/raw/external-permissions-20261012/gsm8k-human-qa-paper.html` with the
-recorded SHA-256. The live HTML at the same URL hashes differently and is refused;
-keep the old hash, manifest and report intact and do not substitute a new file.
-Once the exact archive is restored:
+requires publisher-QA evidence. The original v1 artifact
+(`gsm8k-human-qa-paper.html`, SHA-256 `4ea90b14…`) is absent on the workstation and
+remains refused; the live page hashes differently and no hash was replaced. The
+approved v2 basis is a separately captured, pinned copy at
+`data/raw/external-permissions-20261012/gsm8k-human-qa-paper-v2.html`
+(SHA-256 `3a5b3ca3…`); see the
+[evidence migration](../reports/publisher-qa-evidence-migration-v2.md). Approve
+with the version selected explicitly:
 
 ```bash
 uv run --frozen python scripts/bootstrap_artifacts.py approve \
-  --published-human-qa data/raw/external-permissions-20261012/gsm8k-human-qa-paper.html
+  --qa-evidence-version v2 \
+  --tracked-report reports/external-human-pilot-v2.json
 ```
+
+The approval still requires the file itself, re-runs source permission and exact
+source/template/EOS binding, and publishes new v2 pool paths and hashes while the
+v1 manifest and report stay untouched. If the exact v1 archive is ever restored,
+`--qa-evidence-version v1` reproduces the historical approval.
 
 The bootstrap stages every output, verifies the tracked identities and refuses to
 overwrite existing evidence. It regenerates the 768-row candidate corpus, the

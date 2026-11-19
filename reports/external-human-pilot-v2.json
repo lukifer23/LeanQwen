@@ -1,0 +1,48 @@
+{
+  "candidate_archive_hash": "23aad4c092874ac349bcf083bcc663f97cebefb04da821e396ab77b7ad957783",
+  "config": "configs/training/external-human-smoke.yaml",
+  "evidence": {
+    "captured_utc": "2026-11-19T17:05:00Z",
+    "note": "Separately captured copy of the same publisher page, adopted by explicit user approval after v1 could not be recovered. Review basis and scope are unchanged.",
+    "path": "data/raw/external-permissions-20261012/gsm8k-human-qa-paper-v2.html",
+    "sha256": "3a5b3ca33cf8813e73609e7503a23f5edc0628b5aa9398b8fd0024787ec5a7b3",
+    "status": "captured_and_pinned",
+    "url": "https://arxiv.org/html/2110.14168v2",
+    "version": "v2"
+  },
+  "evidence_version": "v2",
+  "published": [
+    "/root/src/LeanQwen/data/processed/external-human-pilot-v1-approved-v2",
+    "/root/src/LeanQwen/data/processed/external-human-smoke8-v1-v2"
+  ],
+  "smoke8": {
+    "dataset_hash": "0e2c67b263ffcd722bd23f91ca115133da82c9b456764d2817dba944577210d8",
+    "manifest_hash": "b98f2a6820d810e5d93a91baebdcde5f6d273ecf66d8fafb2bc3e25d2ee29546",
+    "publisher_qa_evidence": {
+      "captured_utc": "2026-11-19T17:05:00Z",
+      "note": "Separately captured copy of the same publisher page, adopted by explicit user approval after v1 could not be recovered. Review basis and scope are unchanged.",
+      "path": "data/raw/external-permissions-20261012/gsm8k-human-qa-paper-v2.html",
+      "sha256": "3a5b3ca33cf8813e73609e7503a23f5edc0628b5aa9398b8fd0024787ec5a7b3",
+      "status": "captured_and_pinned",
+      "url": "https://arxiv.org/html/2110.14168v2",
+      "version": "v2"
+    },
+    "record_count": 8,
+    "reviews_path": "data/processed/external-human-smoke8-v1-v2-publisher-qa.jsonl"
+  },
+  "train": {
+    "dataset_hash": "bfa4973c69dd0fe9a1523a2d1c693ab525c7366891c2f5317deec79cfbc2ded1",
+    "manifest_hash": "cb295bcf5738cb0c688e7833332e16a19ad24f392da529a767d437db8c882e85",
+    "publisher_qa_evidence": {
+      "captured_utc": "2026-11-19T17:05:00Z",
+      "note": "Separately captured copy of the same publisher page, adopted by explicit user approval after v1 could not be recovered. Review basis and scope are unchanged.",
+      "path": "data/raw/external-permissions-20261012/gsm8k-human-qa-paper-v2.html",
+      "sha256": "3a5b3ca33cf8813e73609e7503a23f5edc0628b5aa9398b8fd0024787ec5a7b3",
+      "status": "captured_and_pinned",
+      "url": "https://arxiv.org/html/2110.14168v2",
+      "version": "v2"
+    },
+    "record_count": 768,
+    "reviews_path": "data/processed/external-human-pilot-v1-approved-v2-publisher-qa.jsonl"
+  }
+}

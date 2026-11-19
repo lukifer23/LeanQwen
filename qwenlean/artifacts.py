@@ -48,6 +48,7 @@ APPROVED_TRAIN_HASH = 'fab6da950a7bbd7ad5ee81911ea7d2129359a93bcdd2ae71bf8680b65
 SMOKE_DATASET_HASH = '50a47dac6b91d78bb5d5fe3569a159e74794bc8e382d08c71fd4f0bd3e038a8c'
 SMOKE_MANIFEST_HASH = '40c8b4340bc1c23e93d00493792c8d026eb4202c35d60c745cc2d1dfbad295fa'
 GSM8K_QA_SHA256 = '4ea90b1486ef0cb823e899b36b9c396a9f893b8ad8bf83bdec65a8555d1274cf'
+GSM8K_QA_V2_SHA256 = '3a5b3ca33cf8813e73609e7503a23f5edc0628b5aa9398b8fd0024787ec5a7b3'
 
 ABSENT, CORRUPT, PRESENT = 'absent', 'corrupt', 'present'
 
@@ -77,7 +78,11 @@ ARTIFACTS = (
              ('training',)),
     Artifact('gsm8k-human-qa', 'data/raw/external-permissions-20261012/gsm8k-human-qa-paper.html',
              'file', {'sha256': GSM8K_QA_SHA256}, ('training',),
-             'Archived publisher QA; the live HTML hashes differently and is refused'),
+             'Archived publisher QA v1; still refused until the exact file is restored'),
+    Artifact('gsm8k-human-qa-v2',
+             'data/raw/external-permissions-20261012/gsm8k-human-qa-paper-v2.html',
+             'file', {'sha256': GSM8K_QA_V2_SHA256}, ('training',),
+             'Separately captured v2 publisher QA evidence, approved 2026-11-19'),
     Artifact('candidate-corpus', 'data/generated/external-human-pilot-v1', 'directory',
              {'dataset_hash': CANDIDATE_DATASET_HASH, 'manifest_hash': CANDIDATE_MANIFEST_HASH},
              ('stock', 'training')),
@@ -97,6 +102,14 @@ ARTIFACTS = (
     Artifact('smoke8', 'data/processed/external-human-smoke8-v1', 'directory',
              {'dataset_hash': SMOKE_DATASET_HASH, 'manifest_hash': SMOKE_MANIFEST_HASH},
              ('training',)),
+    Artifact('approved-train-v2', 'data/processed/external-human-pilot-v1-approved-v2',
+             'directory', {'evidence_version': 'v2', 'source_sha256': GSM8K_QA_V2_SHA256,
+                           'record_count': 768}, ('training',),
+             'v2-approved pool; new hashes, historical v1 pool untouched'),
+    Artifact('smoke8-v2', 'data/processed/external-human-smoke8-v1-v2', 'directory',
+             {'evidence_version': 'v2', 'source_sha256': GSM8K_QA_V2_SHA256,
+              'record_count': 8}, ('training',),
+             'v2-approved eight-example smoke subset'),
 )
 
 
@@ -147,6 +160,14 @@ def observed(artifact, root=None):
     elif artifact.key in {'approved-train', 'smoke8'}:
         result = {'dataset_hash': jsonl_digest(path / 'train.jsonl'),
                   'manifest_hash': json_digest(path / 'manifest.json')}
+    elif artifact.key in {'approved-train-v2', 'smoke8-v2'}:
+        manifest = json.loads((path / 'manifest.json').read_text())
+        evidence = manifest.get('publisher_qa_evidence', {})
+        result = {'dataset_hash': jsonl_digest(path / 'train.jsonl'),
+                  'manifest_hash': digest(manifest),
+                  'evidence_version': evidence.get('version'),
+                  'source_sha256': evidence.get('sha256'),
+                  'record_count': manifest.get('record_count')}
     return result
 
 
@@ -160,7 +181,7 @@ def status(artifact, root=None):
     state = CORRUPT if mismatched else PRESENT
     if state == CORRUPT:
         stage = 'corrupt'
-    elif artifact.key in {'approved-train', 'smoke8'}:
+    elif artifact.key in {'approved-train', 'smoke8', 'approved-train-v2', 'smoke8-v2'}:
         stage = 'approved'
     elif artifact.key == 'candidate-corpus':
         stage = 'candidate_only'
@@ -180,15 +201,21 @@ def readiness(root=None):
     current = inventory(root)
     metadata = tokenizer_status()
     stock_keys = ('candidate-corpus', 'procedural-tasks', 'retention-cohort', 'frozen-dev')
-    training_keys = ('gsm8k-train', 'gsm8k-test', 'gsm8k-license', 'gsm8k-human-qa',
-                     'candidate-corpus', 'approved-train', 'smoke8')
+    source_keys = ('gsm8k-train', 'gsm8k-test', 'gsm8k-license', 'candidate-corpus')
+    v1_ready = all(current[k]['state'] == PRESENT
+                   for k in ('gsm8k-human-qa', 'approved-train', 'smoke8'))
+    v2_ready = all(current[k]['state'] == PRESENT
+                   for k in ('gsm8k-human-qa-v2', 'approved-train-v2', 'smoke8-v2'))
+    evidence = ('v1' if v1_ready else 'v2' if v2_ready else None)
     return {
         'stock_dev_cohort_ready': all(current[k]['state'] == PRESENT for k in stock_keys),
         'stock_inference_ready': (all(current[k]['state'] == PRESENT for k in stock_keys)
                                   and metadata['state'] == PRESENT
                                   and metadata['weights_present']),
-        'training_ready': (all(current[k]['state'] == PRESENT for k in training_keys)
-                           and metadata['state'] == PRESENT),
+        'training_ready': (all(current[k]['state'] == PRESENT for k in source_keys)
+                           and metadata['state'] == PRESENT
+                           and evidence is not None),
+        'training_evidence': evidence,
         'tokenizer': metadata,
         'artifacts': current,
     }

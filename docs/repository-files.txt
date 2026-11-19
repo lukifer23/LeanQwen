@@ -80,6 +80,7 @@ qwenlean/training/external_contract.py
 qwenlean/training/integrity.py
 qwenlean/training/mlx_loss.py
 qwenlean/training/mlx_sft.py
+qwenlean/training/qa_evidence.py
 qwenlean/training/quality.py
 qwenlean/training/solver_contract.py
 qwenlean/training/watchdog.py
@@ -101,6 +102,7 @@ reports/early_exit_probe.md
 reports/early_exit_records.jsonl
 reports/environment.json
 reports/external-human-dev-protocol.json
+reports/external-human-pilot-v2.json
 reports/external-human-pilot.json
 reports/external-human-smoke-bounded-prefix-interruption.json
 reports/external-human-smoke-memory-efficient-attempt1.json
@@ -194,6 +196,7 @@ reports/prompt_policy_ablation.md
 reports/prompt_policy_enriched_comparison.json
 reports/prompt_policy_measurements.json
 reports/prompt_policy_records.jsonl
+reports/publisher-qa-evidence-migration-v2.md
 reports/reasoning_accuracy.png
 reports/redundancy_calibration_measured_pairs.jsonl
 reports/redundancy_calibration_pairs.jsonl
@@ -268,6 +271,7 @@ tests/test_phase2_harness.py
 tests/test_phase4c_artifacts.py
 tests/test_procedural_v2.py
 tests/test_project_readiness.py
+tests/test_qa_evidence.py
 tests/test_sampling.py
 tests/test_selection.py
 tests/test_solver_reasoning.py

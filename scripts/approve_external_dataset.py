@@ -8,20 +8,22 @@ from pathlib import Path
 import yaml
 
 from qwenlean.training.external_contract import (
-    GSM8K_QA_SHA256,
     GSM8K_QA_URL,
     checked_file,
     validate_review,
 )
+from qwenlean.training.qa_evidence import evidence as qa_evidence
 from qwenlean.training.quality import validate_parent_sources, validate_training_pool
 from qwenlean.utils.io import digest, read_jsonl, write_json, write_jsonl
 from qwenlean.utils.process_lock import model_process_lock
 
 
-def approve(corpus, reviews_path, output, config, limit=None, published_human_qa=None):
+def approve(corpus, reviews_path, output, config, limit=None, published_human_qa=None,
+            qa_version='v1'):
     corpus, output = Path(corpus), Path(output)
     if output.exists():
         raise ValueError('Refuse existing approved corpus')
+    selected = qa_evidence(qa_version)
     manifest = json.loads((corpus/'manifest.json').read_text())
     candidates = read_jsonl(corpus/'candidates.jsonl')
     if digest(candidates) != manifest['dataset_hash']:
@@ -29,12 +31,13 @@ def approve(corpus, reviews_path, output, config, limit=None, published_human_qa
     if published_human_qa:
         if reviews_path or len(candidates) > 1000:
             raise ValueError('Published human QA is a separate bounded approval basis')
-        checked_file(published_human_qa, GSM8K_QA_SHA256)
+        checked_file(published_human_qa, selected.sha256)
         reviews = [{'task_id': r['task_id'], 'source_record_hash': r['source_record_hash'],
             'approved_for_sft': True, 'reviewer_type': 'publisher_human_qa',
             'review_method': 'gsm8k-published-human-qa-and-exact-screening-v1',
             'publication_url': GSM8K_QA_URL, 'publication_path': str(published_human_qa),
-            'publication_sha256': GSM8K_QA_SHA256,
+            'publication_sha256': selected.sha256,
+            'publication_evidence_version': selected.version,
             'approval_scope': 'bounded_original_human_reference_pilot',
             'individual_project_review_performed': False, 'prose_semantics_formally_verified': False,
             'review_note': 'Original human reference solutions: published worker-answer-agreement QA plus exact arithmetic, final-label linkage, completion and repetition screening. No fresh individual inspection; unannotated prose is not formally verified.'}
@@ -47,6 +50,7 @@ def approve(corpus, reviews_path, output, config, limit=None, published_human_qa
         reviews_path.parent.mkdir(parents=True, exist_ok=True)
         write_jsonl(reviews_path, reviews)
         manifest['quality_approval_basis'] = 'published_human_qa_with_exact_screening'
+        manifest['publisher_qa_evidence'] = selected.as_record()
         manifest['prose_semantics_formally_verified'] = False
         manifest['individual_project_review_performed'] = False
         manifest['screening_scope'] = reviews[0]['review_note']
@@ -101,6 +105,8 @@ if __name__ == '__main__':
     basis = p.add_mutually_exclusive_group(required=True)
     basis.add_argument('--reviews')
     basis.add_argument('--published-human-qa', help='Pinned GSM8K human QA publication; explicit bounded reference-data approval, not individual prose certification')
+    p.add_argument('--qa-evidence-version', choices=['v1', 'v2'], default='v1',
+                   help='Versioned publisher-QA evidence basis; v1 stays refused unless the exact archive is restored')
     p.add_argument('--output', required=True)
     p.add_argument('--config', required=True)
     p.add_argument('--limit', type=int)
@@ -108,5 +114,5 @@ if __name__ == '__main__':
     if a.limit is not None and a.limit < 1:
         p.error('Positive record limit required')
     with model_process_lock():
-        result = approve(a.corpus, a.reviews, a.output, yaml.safe_load(Path(a.config).read_text()), a.limit, a.published_human_qa)
+        result = approve(a.corpus, a.reviews, a.output, yaml.safe_load(Path(a.config).read_text()), a.limit, a.published_human_qa, a.qa_evidence_version)
     print(json.dumps({'approved': result['record_count'], 'dataset_hash': result['dataset_hash']}))

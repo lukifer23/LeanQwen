@@ -20,6 +20,8 @@ from qwenlean.datasets.external_reasoning import (
     source_parts,
 )
 from qwenlean.inference.parsing import parse_tokens
+from qwenlean.training.qa_evidence import GSM8K_QA_URL
+from qwenlean.training.qa_evidence import evidence as qa_evidence
 from qwenlean.training.solver_contract import REVISION, pinned_tokenizer, tokenizer_contract
 from qwenlean.utils.io import digest, read_jsonl
 
@@ -27,8 +29,8 @@ POLICY = 'external-teacher-only-v1'
 R1_MODEL_REVISION = '56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad'
 R1_LICENSE_SHA256 = '1c8f573e830ca9b3ebfeb7ace1823146e22b66f99ee223840e7637c9e745e1c7'
 DEEPSEEK_API_TERMS_SHA256 = '2b433c53cbac75491959025eba5a27908f9f1886352dce0a05f3d5a936d87790'
-GSM8K_QA_URL = 'https://arxiv.org/html/2110.14168v2'
-GSM8K_QA_SHA256 = '4ea90b1486ef0cb823e899b36b9c396a9f893b8ad8bf83bdec65a8555d1274cf'
+# Historical v1 value; versioned evidence is resolved per review.
+GSM8K_QA_SHA256 = qa_evidence('v1').sha256
 REVIEW_DIMENSIONS = ('final_answer_correct', 'mathematically_consistent', 'relevant',
                      'complete', 'productive_reasoning_without_obvious_redundancy')
 PERMISSION_FIELDS = {
@@ -167,9 +169,11 @@ def validate_review(row, review, config=None):
         reject_prohibited_teacher(row['provenance'])
         # Published human reference data is a separate, explicitly scoped basis.
         # This is not a claim of fresh individual inspection or formal prose proof.
+        version = review.get('publication_evidence_version', 'v1')
+        selected = qa_evidence(version)
         if (review.get('review_method') != 'gsm8k-published-human-qa-and-exact-screening-v1'
             or review.get('publication_url') != GSM8K_QA_URL
-            or review.get('publication_sha256') != GSM8K_QA_SHA256
+            or review.get('publication_sha256') != selected.sha256
             or review.get('approval_scope') != 'bounded_original_human_reference_pilot'
             or review.get('individual_project_review_performed') is not False
             or review.get('prose_semantics_formally_verified') is not False
@@ -181,7 +185,7 @@ def validate_review(row, review, config=None):
             or row['verification'].get('annotation_consistent') is not True
             or row['efficiency_screen'].get('flags') != []):
             raise ValueError('Published human QA requires intact GSM8K and exact screening, without fabricated individual review')
-        checked_file(review['publication_path'], GSM8K_QA_SHA256)
+        checked_file(review['publication_path'], selected.sha256)
         return True
     if any(review.get(k) is not True for k in REVIEW_DIMENSIONS):
         raise ValueError('Individual review must approve every reasoning-quality dimension')

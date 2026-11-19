@@ -34,4 +34,4 @@
   mandatory telemetry, OOM, monitor failure, a refused admission or a timeout stops
   the sequence with no automatic retry and no unrelated process termination. The
   frozen Mac floors and MLX path are unchanged. The four-update CUDA LoRA smoke
-  still requires the archived publisher QA file and separate authorization.
+  requires the approved v2 training evidence and the bounded smoke authorization.

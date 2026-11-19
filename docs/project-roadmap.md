@@ -221,7 +221,7 @@ invocations ran serially with a fresh admission each time; peak device memory wa
 [`reports/cuda-stock-baseline-01.json`](../reports/cuda-stock-baseline-01.json)
 with the readable [baseline report](../reports/cuda-stock-baseline-01.md).
 
-Next gates: the four-update CUDA LoRA smoke, which needs the archived QA file and
-separate authorization; then capacity measurement and one bounded improvement
-pilot compared against this same CUDA stock baseline with the strict paired
-command. No improvement is claimed.
+Next gates: the bounded four-update CUDA LoRA smoke on the approved v2 data
+([migration note](../reports/publisher-qa-evidence-migration-v2.md)); then
+capacity measurement and one bounded improvement pilot compared against this same
+CUDA stock baseline with the strict paired command. No improvement is claimed.

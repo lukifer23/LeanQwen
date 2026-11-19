@@ -37,7 +37,7 @@ from qwenlean.artifacts import (
     jsonl_digest,
     readiness,
 )
-from qwenlean.utils.io import read_jsonl
+from qwenlean.utils.io import digest, read_jsonl, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGING_PREFIX = '.bootstrap-staging-'
@@ -188,40 +188,76 @@ def build(root):
     return {'candidate': str(candidate), 'frozen_dev': str(frozen)}
 
 
-def approve(root, qa_path):
-    qa = root / qa_path
+def approve(root, qa_path, qa_version='v1', tracked_report=None):
+    from qwenlean.training.qa_evidence import evidence as qa_evidence
+
+    selected = qa_evidence(qa_version)
+    qa_relative = qa_path or selected.path
+    qa = root / qa_relative
     if not qa.exists():
-        raise SystemExit(f'Archived publisher QA file is required but absent: {qa}')
+        raise SystemExit(f'Publisher QA evidence {selected.version} is required but absent: {qa}')
     corpus = root / 'data/generated/external-human-pilot-v1'
     if not (corpus / 'manifest.json').exists():
         raise SystemExit('Candidate corpus missing; run build first')
+    suffix = '' if qa_version == 'v1' else '-v2'
     staging = new_staging(root)
-    pilot = staging / 'external-human-pilot-v1-approved'
-    smoke = staging / 'external-human-smoke8-v1'
+    pilot = staging / f'external-human-pilot-v1-approved{suffix}'
+    smoke = staging / f'external-human-smoke8-v1{suffix}'
     run(root, ['scripts/approve_external_dataset.py', '--corpus', str(corpus),
-               '--published-human-qa', str(qa), '--output', str(pilot),
-               '--config', str(APPROVAL_CONFIG)])
-    if jsonl_digest(pilot / 'train.jsonl') != APPROVED_TRAIN_HASH:
-        raise SystemExit('Approved TRAIN dataset differs from the tracked hash')
+               '--published-human-qa', str(qa_relative), '--output', str(pilot),
+               '--config', str(APPROVAL_CONFIG), '--qa-evidence-version', qa_version])
+    if qa_version == 'v1' and jsonl_digest(pilot / 'train.jsonl') != APPROVED_TRAIN_HASH:
+        raise SystemExit('Approved TRAIN dataset differs from the tracked v1 hash')
     run(root, ['scripts/approve_external_dataset.py', '--corpus', str(corpus),
-               '--published-human-qa', str(qa), '--output', str(smoke),
-               '--config', str(APPROVAL_CONFIG), '--limit', '8'])
-    measured = {'dataset_hash': jsonl_digest(smoke / 'train.jsonl'),
-                'manifest_hash': json_digest(smoke / 'manifest.json')}
-    if measured != {'dataset_hash': SMOKE_DATASET_HASH, 'manifest_hash': SMOKE_MANIFEST_HASH}:
-        raise SystemExit(f'Smoke subset identity mismatch: {measured}')
+               '--published-human-qa', str(qa_relative), '--output', str(smoke),
+               '--config', str(APPROVAL_CONFIG), '--limit', '8',
+               '--qa-evidence-version', qa_version])
+    if qa_version == 'v1':
+        measured = {'dataset_hash': jsonl_digest(smoke / 'train.jsonl'),
+                    'manifest_hash': json_digest(smoke / 'manifest.json')}
+        if measured != {'dataset_hash': SMOKE_DATASET_HASH, 'manifest_hash': SMOKE_MANIFEST_HASH}:
+            raise SystemExit(f'Smoke subset identity mismatch: {measured}')
+    summary = {'evidence_version': qa_version, 'evidence': selected.as_record(),
+               'config': str(APPROVAL_CONFIG),
+               'candidate_archive_hash': json_digest(corpus / 'manifest.json')}
+    for name, staged, expected in (('train', pilot, 768), ('smoke8', smoke, 8)):
+        manifest = json.loads((staged / 'manifest.json').read_text())
+        record = {'dataset_hash': jsonl_digest(staged / 'train.jsonl'),
+                  'manifest_hash': digest(manifest),
+                  'record_count': manifest.get('record_count'),
+                  'publisher_qa_evidence': manifest.get('publisher_qa_evidence')}
+        if (record['record_count'] != expected
+                or record['publisher_qa_evidence'] != selected.as_record()):
+            raise SystemExit(f'{name} approval evidence mismatch: {record}')
+        summary[name] = record
     published = []
-    for staged in (pilot, smoke):
-        published.append(str(publish(staged, root / 'data/processed' / staged.name)))
+    for key, staged in (('train', pilot), ('smoke8', smoke)):
+        final = root / 'data/processed' / staged.name
+        final_reviews = final.parent / (final.name + '-publisher-qa.jsonl')
+        # The approval script writes reviews beside its staging output; bind the
+        # manifest to the eventual published path before anything is released.
+        manifest = json.loads((staged / 'manifest.json').read_text())
+        manifest['reviews_path'] = str(final_reviews.relative_to(root))
+        write_json(staged / 'manifest.json', manifest)
+        summary[key]['manifest_hash'] = digest(manifest)
+        summary[key]['reviews_path'] = manifest['reviews_path']
+        published.append(str(publish(staged, final)))
     # The generated review files are part of the approval evidence.
-    for review in (staging / 'external-human-pilot-v1-approved-publisher-qa.jsonl',
-                   staging / 'external-human-smoke8-v1-publisher-qa.jsonl'):
+    for key, staged in (('train', pilot), ('smoke8', smoke)):
+        review = staging / (staged.name + '-publisher-qa.jsonl')
         if review.exists():
             destination = root / 'data/processed' / review.name
             if destination.exists():
                 raise SystemExit(f'Refuse to overwrite existing review archive: {destination}')
             os.replace(review, destination)
-    return {'published': published}
+    summary['published'] = published
+    if tracked_report:
+        destination = root / tracked_report
+        if destination.exists():
+            raise SystemExit(f'Refuse to overwrite existing report: {destination}')
+        write_json(destination, summary)
+        summary['report'] = str(destination)
+    return summary
 
 
 def environment():
@@ -281,7 +317,11 @@ def main():
                               help='Also fetch the audited weight shard (authorized model work only)')
     subs.add_parser('build')
     approve_parser = subs.add_parser('approve')
-    approve_parser.add_argument('--published-human-qa', required=True)
+    approve_parser.add_argument('--published-human-qa',
+                                help='Publisher QA evidence file; defaults to the selected version path')
+    approve_parser.add_argument('--qa-evidence-version', choices=['v1', 'v2'], default='v1')
+    approve_parser.add_argument('--tracked-report',
+                                help='New tracked summary path for the approved pools')
     subs.add_parser('manifest')
     args = parser.parse_args()
 
@@ -305,7 +345,8 @@ def main():
         extra = build(ROOT)
         state_now = summarize({'built': extra})
     elif args.command == 'approve':
-        extra = approve(ROOT, args.published_human_qa)
+        extra = approve(ROOT, args.published_human_qa, args.qa_evidence_version,
+                        args.tracked_report)
         state_now = summarize({'approved': extra})
     else:
         state_now = summarize()
