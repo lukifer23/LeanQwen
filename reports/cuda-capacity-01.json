@@ -1,0 +1,99 @@
+{
+  "adapter_saved": false,
+  "backend": "torch-cuda",
+  "config_hash": "48784fe07c3ce5ba550151229e1a42904d3ded482077e81510d55bed2eaf1e25",
+  "max_peak_reserved_bytes": 3443523584,
+  "max_sequence_length": 499,
+  "max_step_s": 1.5967882759999839,
+  "measured_task_ids": [
+    "gsm8k-human-train-02345-fa7649f1d2789adb",
+    "gsm8k-human-train-05620-3fcc3b9ff1d2cf56",
+    "gsm8k-human-train-01689-55df9e74c1a53e2d"
+  ],
+  "measurements": [
+    {
+      "finite_loss": true,
+      "loss": 0.6375617980957031,
+      "peak_allocated_bytes": 3402569728,
+      "peak_reserved_bytes": 3443523584,
+      "sequence_length": 499,
+      "step_s": 1.5967882759999839,
+      "supervised_tokens": 290,
+      "task_id": "gsm8k-human-train-02345-fa7649f1d2789adb"
+    },
+    {
+      "finite_loss": true,
+      "loss": 0.9745457172393799,
+      "peak_allocated_bytes": 3346216960,
+      "peak_reserved_bytes": 3403677696,
+      "sequence_length": 481,
+      "step_s": 0.41335196299996824,
+      "supervised_tokens": 351,
+      "task_id": "gsm8k-human-train-05620-3fcc3b9ff1d2cf56"
+    },
+    {
+      "finite_loss": true,
+      "loss": 0.870775580406189,
+      "peak_allocated_bytes": 3283244032,
+      "peak_reserved_bytes": 3344957440,
+      "sequence_length": 464,
+      "step_s": 0.37302052899997307,
+      "supervised_tokens": 307,
+      "task_id": "gsm8k-human-train-01689-55df9e74c1a53e2d"
+    }
+  ],
+  "note": "One forward/backward per length; no optimizer step, no target update.",
+  "optimizer_steps": 0,
+  "pool_dataset_hash": "bfa4973c69dd0fe9a1523a2d1c693ab525c7366891c2f5317deec79cfbc2ded1",
+  "projection": {
+    "excludes": [
+      "model loading",
+      "integrity fingerprints",
+      "checkpoints",
+      "periodic DEV evaluation",
+      "final DEV cohort"
+    ],
+    "lower_bound_step_s": 1.5967882759999839,
+    "updates": 128,
+    "updates_only_s": 204.38889932799793
+  },
+  "quality_evidence": {
+    "captured_utc": "2026-11-19T17:05:00Z",
+    "note": "Separately captured copy of the same publisher page, adopted by explicit user approval after v1 could not be recovered. Review basis and scope are unchanged.",
+    "path": "data/raw/external-permissions-20261012/gsm8k-human-qa-paper-v2.html",
+    "sha256": "3a5b3ca33cf8813e73609e7503a23f5edc0628b5aa9398b8fd0024787ec5a7b3",
+    "status": "captured_and_pinned",
+    "url": "https://arxiv.org/html/2110.14168v2",
+    "version": "v2"
+  },
+  "status": "measured",
+  "targeting": {
+    "adapter_dtype": "torch.float32",
+    "adapter_format": "peft-lora",
+    "base_dtype": "torch.bfloat16",
+    "bias": "none",
+    "dropout": 0.0,
+    "effective_multiplier": 2.0,
+    "layers_pattern": "layers",
+    "layers_to_transform": [
+      22,
+      23
+    ],
+    "lora_alpha": 8,
+    "rank": 4,
+    "target_modules": [
+      "self_attn.q_proj",
+      "self_attn.v_proj",
+      "linear_attn.in_proj_qkv"
+    ],
+    "trainable_names": [
+      "base_model.model.model.layers.22.linear_attn.in_proj_qkv.lora_A.default.weight",
+      "base_model.model.model.layers.22.linear_attn.in_proj_qkv.lora_B.default.weight",
+      "base_model.model.model.layers.23.self_attn.q_proj.lora_A.default.weight",
+      "base_model.model.model.layers.23.self_attn.q_proj.lora_B.default.weight",
+      "base_model.model.model.layers.23.self_attn.v_proj.lora_A.default.weight",
+      "base_model.model.model.layers.23.self_attn.v_proj.lora_B.default.weight"
+    ],
+    "trainable_parameters": 55296
+  }
+}

@@ -98,6 +98,8 @@ reports/baseline_summary.json
 reports/conclusion_calibration_annotations.jsonl
 reports/conclusion_state_measurements.jsonl
 reports/control_reproduction.json
+reports/cuda-capacity-01.json
+reports/cuda-improvement-proposal-01.md
 reports/cuda-lora-smoke-01.json
 reports/cuda-lora-smoke-01.md
 reports/cuda-preflight-01.json
@@ -239,6 +241,7 @@ scripts/create_reports.py
 scripts/early_exit_probe.py
 scripts/freeze_external_dev.py
 scripts/import_external_reasoning.py
+scripts/measure_capacity.py
 scripts/phase4_dev.py
 scripts/plot_phase2.py
 scripts/preflight_backend.py
