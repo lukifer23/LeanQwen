@@ -15,10 +15,22 @@ class ParsedOutput:
     reasoning_ids: list[int]
 
 
+
+def eos_id_set(tokenizer):
+    """Accept the mlx_lm wrapper set or a plain HF tokenizer's single/list ID."""
+    ids = getattr(tokenizer, 'eos_token_ids', None)
+    if ids is None:
+        ids = getattr(tokenizer, 'eos_token_id', None)
+    if ids is None:
+        raise ValueError('No EOS token metadata')
+    if isinstance(ids, int):
+        ids = [ids]
+    return set(ids)
+
 def parse_tokens(ids, tokenizer, thinking):
     opening = tokenizer.convert_tokens_to_ids("<think>")
     closing = tokenizer.convert_tokens_to_ids("</think>")
-    eos = set(tokenizer.eos_token_ids)
+    eos = eos_id_set(tokenizer)
     reasoning, final = [], []
     controls = 0
     in_think = thinking

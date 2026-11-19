@@ -123,7 +123,19 @@ def summarize(records):
         "latency_s": distribution([r["latency_s"] for r in records]),
         "aggregate_output_tokens_per_second": sum(r["total_output_tokens"] for r in records)
         / sum(r["latency_s"] for r in records),
-        "mlx_peak_bytes": max(r["mlx_peak_bytes"] for r in records),
+        "device_peak_bytes": max(
+            (r["device_peak_bytes"] for r in records if r.get("device_peak_bytes") is not None),
+            default=None),
+        "device_peak_method": sorted({
+            r["device_peak_method"] for r in records if r.get("device_peak_method")}) or None,
+        "mlx_peak_bytes": max(
+            (r["mlx_peak_bytes"] for r in records if r.get("mlx_peak_bytes") is not None),
+            default=None),
+        "backends": sorted({
+            (r.get("model_identifier") or {}).get("backend", "unknown") for r in records}),
+        "device_names": sorted({
+            (r.get("model_identifier") or {}).get("device_name")
+            for r in records if (r.get("model_identifier") or {}).get("device_name")}) or None,
         "rss_peak_observed_bytes": max(r["rss_peak_observed_bytes"] for r in records),
         "candidate_conclusion_found": sum(
             r["answer_distance"]["tokens_after_candidate"] is not None for r in records

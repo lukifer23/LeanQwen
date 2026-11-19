@@ -1,0 +1,15 @@
+# Stop/resume qualification only: identical gates, deliberately tiny wall budget.
+# It is stricter than the production profile and cannot weaken any floor.
+name: stock-dev-inference-cuda-stop-resume
+workload: inference_only_cuda
+device_index: 0
+device_poll_s: 1
+min_available_ram_bytes: 8589934592
+training_admission_ram_bytes: 8589934592
+admission_free_vram_bytes: 8589934592
+min_free_vram_bytes: 4294967296
+max_start_swap_used_bytes: 2147483648
+max_swap_used_growth_bytes: 134217728
+max_swap_out_delta_bytes: 536870912
+max_process_rss_bytes: 6442450944
+max_training_wall_s: 100

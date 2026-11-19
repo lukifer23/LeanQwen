@@ -1,0 +1,324 @@
+{
+  "artifacts": {
+    "chat_template.jinja": {
+      "bytes": 7755,
+      "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+    },
+    "config.json": {
+      "bytes": 2907,
+      "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+    },
+    "directory": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17",
+    "merges.txt": {
+      "bytes": 3353259,
+      "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 50900,
+      "sha256": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e"
+    },
+    "preprocessor_config.json": {
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    "tokenizer.json": {
+      "bytes": 12807982,
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    "tokenizer_config.json": {
+      "bytes": 16709,
+      "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+    },
+    "video_preprocessor_config.json": {
+      "bytes": 385,
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    "vocab.json": {
+      "bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    }
+  },
+  "checks": {
+    "cache_check": {
+      "atol": 0.002,
+      "cache_impl": "DynamicCache (hybrid recurrent + KV)",
+      "dtype": "float32",
+      "max_abs_diff": 8.940696716308594e-06,
+      "top1_equal": true
+    },
+    "context_window_tokens": 262144,
+    "greedy_probe": {
+      "device_peak_bytes": 3883925504,
+      "prompt_tokens": 19,
+      "termination_reason": "max_output_tokens",
+      "token_ids": [
+        90700,
+        8340,
+        25,
+        271,
+        16,
+        13,
+        220,
+        2972
+      ]
+    },
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "loading": {
+      "cast_to_bfloat16": 284,
+      "device": "cuda:0",
+      "format": "safetensors-text-remap-v1",
+      "kept_float32": [
+        "model.layers.0.linear_attn.A_log",
+        "model.layers.0.linear_attn.dt_bias",
+        "model.layers.1.linear_attn.A_log",
+        "model.layers.1.linear_attn.dt_bias",
+        "model.layers.10.linear_attn.A_log",
+        "model.layers.10.linear_attn.dt_bias",
+        "model.layers.12.linear_attn.A_log",
+        "model.layers.12.linear_attn.dt_bias",
+        "model.layers.13.linear_attn.A_log",
+        "model.layers.13.linear_attn.dt_bias",
+        "model.layers.14.linear_attn.A_log",
+        "model.layers.14.linear_attn.dt_bias",
+        "model.layers.16.linear_attn.A_log",
+        "model.layers.16.linear_attn.dt_bias",
+        "model.layers.17.linear_attn.A_log",
+        "model.layers.17.linear_attn.dt_bias",
+        "model.layers.18.linear_attn.A_log",
+        "model.layers.18.linear_attn.dt_bias",
+        "model.layers.2.linear_attn.A_log",
+        "model.layers.2.linear_attn.dt_bias",
+        "model.layers.20.linear_attn.A_log",
+        "model.layers.20.linear_attn.dt_bias",
+        "model.layers.21.linear_attn.A_log",
+        "model.layers.21.linear_attn.dt_bias",
+        "model.layers.22.linear_attn.A_log",
+        "model.layers.22.linear_attn.dt_bias",
+        "model.layers.4.linear_attn.A_log",
+        "model.layers.4.linear_attn.dt_bias",
+        "model.layers.5.linear_attn.A_log",
+        "model.layers.5.linear_attn.dt_bias",
+        "model.layers.6.linear_attn.A_log",
+        "model.layers.6.linear_attn.dt_bias",
+        "model.layers.8.linear_attn.A_log",
+        "model.layers.8.linear_attn.dt_bias",
+        "model.layers.9.linear_attn.A_log",
+        "model.layers.9.linear_attn.dt_bias"
+      ],
+      "missing_tensors": [],
+      "parameter_dtypes": [
+        "torch.bfloat16",
+        "torch.float32"
+      ],
+      "skipped": {
+        "mtp_head": 15,
+        "vision_tower": 153
+      },
+      "skipped_allowlist": [
+        "model.visual.",
+        "mtp."
+      ],
+      "skipped_justification": "Text inference only: the vision tower and the unused MTP head are excluded by explicit prefix allowlist; every remaining text tensor is loaded strictly.",
+      "text_tensors": 320,
+      "tied_lm_head_from_embedding": true,
+      "unexpected_tensors": []
+    },
+    "repeat_forward_exact": true,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "templates": {
+      "nonthinking": {
+        "ends_with_thinking_prefill": false,
+        "prompt_tokens": 21
+      },
+      "thinking": {
+        "ends_with_thinking_prefill": true,
+        "prompt_tokens": 19
+      }
+    }
+  },
+  "config": {
+    "backend": "torch-cuda",
+    "context_profile": "runtime-128k",
+    "device": "cuda:0",
+    "enable_thinking": true,
+    "loop_guard": {
+      "enabled": false
+    },
+    "max_output_tokens": 8,
+    "min_available_ram_bytes": 4294967296,
+    "model": "Qwen/Qwen3.5-0.8B",
+    "name": "cuda-qualification",
+    "prompt_policy": "P2",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repetition_penalty": 1.0,
+      "temperature": 0.0,
+      "top_k": 0,
+      "top_p": 1.0
+    },
+    "seed": 20261012
+  },
+  "config_hash": "d3af5a13f9062e3ee8be70c55d79b329c69b3c57a74def8541223c6954394d26",
+  "environment": {
+    "device_snapshot": {
+      "available": true,
+      "driver_version": "596.71",
+      "free_bytes": 16900947968,
+      "index": 0,
+      "name": "NVIDIA RTX 2000 Ada Generation",
+      "source": "nvidia-smi",
+      "total_bytes": 17175674880,
+      "used_bytes": 0
+    },
+    "torch_environment": {
+      "available": true,
+      "bf16_supported": true,
+      "capability": [
+        8,
+        9
+      ],
+      "device_count": 1,
+      "index": 0,
+      "name": "NVIDIA RTX 2000 Ada Generation",
+      "torch": "2.14.1+cu130",
+      "torch_cuda": "13.0",
+      "total_bytes": 17175150592
+    }
+  },
+  "git_head": "6df90576872ca440e521c72dda711c762a6ae8cf",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "model_info": {
+    "attn_implementation": "sdpa",
+    "backend": "torch-cuda",
+    "backend_version": "torch-cuda-text-v1",
+    "capability": [
+      8,
+      9
+    ],
+    "config_hash": "7755fa7f94c366b1bc8db482e9a3c56721093ece9ed6a8234560e443b13168d1",
+    "context_config_hash": "9564f77845555c57734ee27b11b025f8311bfa9828440c6ebfa024d28e0cf47b",
+    "context_window_tokens": 262144,
+    "device": "cuda:0",
+    "device_name": "NVIDIA RTX 2000 Ada Generation",
+    "eos_metadata_warnings": [],
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "model": "Qwen/Qwen3.5-0.8B",
+    "precision": "upstream_unquantized_bfloat16_text_weights",
+    "prefill_strategy": "single_forward_full_prompt",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "sampler": "torch-generated-only-penalties-temp-topk-topp-minp-v1",
+    "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "use_kernels": false,
+    "weight_loading": {
+      "cast_to_bfloat16": 284,
+      "device": "cuda:0",
+      "format": "safetensors-text-remap-v1",
+      "kept_float32": [
+        "model.layers.0.linear_attn.A_log",
+        "model.layers.0.linear_attn.dt_bias",
+        "model.layers.1.linear_attn.A_log",
+        "model.layers.1.linear_attn.dt_bias",
+        "model.layers.10.linear_attn.A_log",
+        "model.layers.10.linear_attn.dt_bias",
+        "model.layers.12.linear_attn.A_log",
+        "model.layers.12.linear_attn.dt_bias",
+        "model.layers.13.linear_attn.A_log",
+        "model.layers.13.linear_attn.dt_bias",
+        "model.layers.14.linear_attn.A_log",
+        "model.layers.14.linear_attn.dt_bias",
+        "model.layers.16.linear_attn.A_log",
+        "model.layers.16.linear_attn.dt_bias",
+        "model.layers.17.linear_attn.A_log",
+        "model.layers.17.linear_attn.dt_bias",
+        "model.layers.18.linear_attn.A_log",
+        "model.layers.18.linear_attn.dt_bias",
+        "model.layers.2.linear_attn.A_log",
+        "model.layers.2.linear_attn.dt_bias",
+        "model.layers.20.linear_attn.A_log",
+        "model.layers.20.linear_attn.dt_bias",
+        "model.layers.21.linear_attn.A_log",
+        "model.layers.21.linear_attn.dt_bias",
+        "model.layers.22.linear_attn.A_log",
+        "model.layers.22.linear_attn.dt_bias",
+        "model.layers.4.linear_attn.A_log",
+        "model.layers.4.linear_attn.dt_bias",
+        "model.layers.5.linear_attn.A_log",
+        "model.layers.5.linear_attn.dt_bias",
+        "model.layers.6.linear_attn.A_log",
+        "model.layers.6.linear_attn.dt_bias",
+        "model.layers.8.linear_attn.A_log",
+        "model.layers.8.linear_attn.dt_bias",
+        "model.layers.9.linear_attn.A_log",
+        "model.layers.9.linear_attn.dt_bias"
+      ],
+      "missing_tensors": [],
+      "parameter_dtypes": [
+        "torch.bfloat16",
+        "torch.float32"
+      ],
+      "skipped": {
+        "mtp_head": 15,
+        "vision_tower": 153
+      },
+      "skipped_allowlist": [
+        "model.visual.",
+        "mtp."
+      ],
+      "skipped_justification": "Text inference only: the vision tower and the unused MTP head are excluded by explicit prefix allowlist; every remaining text tensor is loaded strictly.",
+      "text_tensors": 320,
+      "tied_lm_head_from_embedding": true,
+      "unexpected_tensors": []
+    },
+    "weights_identifier": "Qwen/Qwen3.5-0.8B@2fc06364715b967f1860aea9cf38778875588b17:original-bf16:text-only"
+  },
+  "observed_utc": "2026-11-19T15:50:31.199398+00:00",
+  "profiles": {
+    "native-262k": 262144,
+    "runtime-100k": 102400,
+    "runtime-128k": 131072
+  },
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "status": "qualified"
+}

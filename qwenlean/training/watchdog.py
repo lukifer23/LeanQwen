@@ -55,14 +55,32 @@ def policy(config):
         'max_training_wall_s': config.get('max_training_wall_s', 120),
         'max_gradient_wall_s': config.get('max_gradient_wall_s', 15),
         'poll_s': 0.1,
+        # Optional device gates; absent for the historical Mac profiles.
+        'admission_free_vram_bytes': config.get('admission_free_vram_bytes'),
+        'min_free_vram_bytes': config.get('min_free_vram_bytes'),
+        'device_index': config.get('device_index'),
+        'device_poll_s': config.get('device_poll_s', 1.0),
     }
 
 
-def snapshot(process):
+def device_state(index):
+    """NVML-free device sampling through nvidia-smi; never imports torch."""
+    from qwenlean.evaluation.telemetry import device_snapshot
+
+    try:
+        return device_snapshot(0 if index is None else index)
+    except Exception as exc:  # telemetry failure is reported, never assumed healthy
+        return {'available': False, 'reason': f'{type(exc).__name__}: {exc}'}
+
+
+def snapshot(process, device_index=None):
     swap = psutil.swap_memory()
-    return {'available_ram_bytes': psutil.virtual_memory().available,
-            'swap_used_bytes': swap.used, 'swap_out_bytes': swap.sout,
-            'rss_bytes': process.memory_info().rss, 'monotonic_s': time.monotonic()}
+    observed = {'available_ram_bytes': psutil.virtual_memory().available,
+                'swap_used_bytes': swap.used, 'swap_out_bytes': swap.sout,
+                'rss_bytes': process.memory_info().rss, 'monotonic_s': time.monotonic()}
+    if device_index is not None:
+        observed['device'] = device_state(device_index)
+    return observed
 
 
 def violation(current, baseline, limits, stage=None):
@@ -74,6 +92,13 @@ def violation(current, baseline, limits, stage=None):
         return 'swap_out_growth'
     if current['rss_bytes'] > limits['max_process_rss_bytes']:
         return 'process_rss_ceiling'
+    if limits.get('min_free_vram_bytes') is not None:
+        device = current.get('device') or {}
+        free = device.get('free_bytes') if device.get('available') else None
+        if free is None:
+            return 'device_telemetry_unavailable'
+        if free < limits['min_free_vram_bytes']:
+            return 'free_vram_floor'
     if current['monotonic_s']-baseline['monotonic_s'] > limits['max_training_wall_s']:
         return 'training_wall_timeout'
     if (stage and stage.get('phase') == 'gradient'
@@ -117,10 +142,18 @@ def training_watchdog(config, output):
     limits, baseline = policy(config), snapshot(owner)
     admission = {'policy': limits, 'baseline': baseline, 'pid': owner.pid,
                  'create_time': owner.create_time(), 'session_id': uuid4().hex}
+    if limits['admission_free_vram_bytes'] is not None:
+        baseline['device'] = device_state(limits['device_index'])
+        admission['baseline'] = baseline
     if baseline['available_ram_bytes'] < max(limits['admission_ram_bytes'], limits['min_available_ram_bytes']):
         admission['status'] = 'insufficient_starting_ram'
     elif baseline['swap_used_bytes'] > limits['max_start_swap_used_bytes']:
         admission['status'] = 'starting_swap_pressure'
+    elif limits['admission_free_vram_bytes'] is not None and not baseline['device'].get('available'):
+        admission['status'] = 'device_telemetry_unavailable'
+    elif (limits['admission_free_vram_bytes'] is not None
+          and baseline['device']['free_bytes'] < limits['admission_free_vram_bytes']):
+        admission['status'] = 'insufficient_free_vram'
     else:
         admission['status'] = 'admitted'
     durable_json(output/'resource-admission.json', admission)
@@ -176,10 +209,13 @@ def training_watchdog(config, output):
         yield
         if failure or monitor.poll() is not None or (output/'watchdog-stop.json').exists():
             raise RuntimeError('Independent training watchdog stopped unexpectedly or interrupted the workload')
-        reason = violation(snapshot(owner), baseline, limits)
+        final = snapshot(owner)
+        if limits['min_free_vram_bytes'] is not None:
+            final['device'] = device_state(limits['device_index'])
+        reason = violation(final, baseline, limits)
         if reason:
             durable_json(output/'watchdog-final-stop.json', {'reason': reason,
-                'snapshot': snapshot(owner), 'baseline': baseline})
+                'snapshot': final, 'baseline': baseline})
             raise RuntimeError('Training resource threshold exceeded at final acceptance: '+reason)
     finally:
         stopped.set()
@@ -207,6 +243,7 @@ def monitor_parent(admission_path, output):
         'monotonic_s': time.monotonic()})
     durable_json(output/'watchdog-ready.json', {'pid': os.getpid(), 'parent_pid': pid,
         'create_time': psutil.Process().create_time(), 'session_id': admission['session_id']})
+    last_device, last_device_at = None, 0.0
     while True:
         try:
             if not same_process(owner, pid, created):
@@ -218,6 +255,11 @@ def monitor_parent(admission_path, output):
             durable_json(output/'watchdog-monitor-error.json', {'error': str(exc),
                 'session_id': admission['session_id']})
             raise
+        if limits.get('min_free_vram_bytes') is not None:
+            now = current['monotonic_s']
+            if last_device is None or now-last_device_at >= limits['device_poll_s']:
+                last_device, last_device_at = device_state(limits['device_index']), now
+            current['device'] = last_device
         stage = None
         try:
             stage = json.loads((output/'active-microbatch.json').read_text())

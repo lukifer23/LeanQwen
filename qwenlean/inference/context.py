@@ -3,7 +3,9 @@
 from qwenlean.inference.streaming import validate_context_budget
 from qwenlean.utils.io import digest
 
-PROFILES = {"mac-128k": 131072, "mac-100k": 102400, "native-262k": 262144}
+PROFILES = {"mac-128k": 131072, "mac-100k": 102400, "native-262k": 262144,
+            # Backend-neutral aliases with identical ceilings for the CUDA runtime.
+            "runtime-128k": 131072, "runtime-100k": 102400}
 DEFAULT_PROFILE = "mac-128k"
 
 

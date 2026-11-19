@@ -1,0 +1,13 @@
+# Execution overlay for the frozen 56-task stock DEV cohort on CUDA.
+# Device/backend settings only. Task IDs, prompts, sampler, seed, cap and
+# ordering stay bound to reports/external-human-dev-protocol.json.
+backend: torch-cuda
+device: cuda:0
+device_index: 0
+dtype: bfloat16
+precision: torch_bfloat16
+attn_implementation: sdpa
+context_profile: runtime-128k
+prefill_strategy: single_forward_full_prompt
+use_kernels: false
+telemetry: torch_cuda_plus_nvidia_smi_free_total

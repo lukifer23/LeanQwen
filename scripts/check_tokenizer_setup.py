@@ -12,6 +12,7 @@ import json
 import sys
 
 from qwenlean.artifacts import MODEL, REVISION, tokenizer_status
+from qwenlean.inference.tokens import THINKING_PREFILL
 
 
 def inspect():
@@ -30,9 +31,9 @@ def inspect():
             [{'role': 'user', 'content': 'Compute 17 * 23.'}],
             tokenize=False, add_generation_prompt=True, enable_thinking=thinking)
         rendered['thinking' if thinking else 'nonthinking'] = text
-    if not rendered['thinking'].endswith('<think>\n'):
+    if not rendered['thinking'].endswith(THINKING_PREFILL):
         raise SystemExit('Thinking template does not end with the pinned prefill')
-    if ' thinking\n' in rendered['nonthinking']:
+    if rendered['nonthinking'].endswith(THINKING_PREFILL):
         raise SystemExit('Non-thinking template contains thinking prefill')
     for mode, text in rendered.items():
         if text.count('<|im_start|>') != 2 or text.count('<|im_end|>') != 1:
