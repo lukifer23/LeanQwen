@@ -54,6 +54,14 @@ def main():
     prompt_compare.add_argument("--left-policy", required=True, choices=list(POLICIES))
     prompt_compare.add_argument("--right-policy", required=True, choices=list(POLICIES))
     prompt_compare.add_argument("--output", required=True)
+    paired = subs.add_parser(
+        "compare-paired", help="Strict paired stock-versus-adapter cohort comparison"
+    )
+    paired.add_argument("stock")
+    paired.add_argument("adapter")
+    paired.add_argument("--harder-tasks", help="JSON file containing a task_ids list")
+    paired.add_argument("--threshold", type=float, default=0.10)
+    paired.add_argument("--output", required=True)
     train = subs.add_parser("train-sft", help="Real masked LoRA training from an approved TRAIN pool")
     train.add_argument("--config", required=True)
     train.add_argument("--dataset", required=True)
@@ -106,6 +114,21 @@ def main():
                 evaluate(backend, tasks, config, root=args.runs_dir, resume=args.resume)
             else:
                 write_json(args.output, backend.generate(args.prompt, config["seed"]))
+    elif args.command == "compare-paired":
+        from qwenlean.evaluation.paired import load_records, paired_report
+
+        harder = []
+        if args.harder_tasks:
+            harder = json.loads(Path(args.harder_tasks).read_text())["task_ids"]
+        output = Path(args.output)
+        if output.exists():
+            parser.error("Refusing to overwrite an existing paired report")
+        result = paired_report(load_records(args.stock), load_records(args.adapter),
+                               harder, args.threshold)
+        write_json(output, result)
+        print(json.dumps({"decision": result["decision"],
+                          "modes": {mode: stats["decision"]
+                                    for mode, stats in result["modes"].items()}}, indent=2))
     elif args.command == "analyze":
         summary = summarize(read_jsonl(Path(args.run) / "samples.jsonl"))
         if args.output:
