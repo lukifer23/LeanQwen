@@ -221,7 +221,19 @@ invocations ran serially with a fresh admission each time; peak device memory wa
 [`reports/cuda-stock-baseline-01.json`](../reports/cuda-stock-baseline-01.json)
 with the readable [baseline report](../reports/cuda-stock-baseline-01.md).
 
-Next gates: the bounded four-update CUDA LoRA smoke on the approved v2 data
-([migration note](../reports/publisher-qa-evidence-migration-v2.md)); then
-capacity measurement and one bounded improvement pilot compared against this same
-CUDA stock baseline with the strict paired command. No improvement is claimed.
+The four-update CUDA LoRA smoke passed on the v2-approved eight-example pool:
+rank 4 / alpha 8 (multiplier 2), fp32 adapters, exactly
+`layers.22.linear_attn.in_proj_qkv`, `layers.23.self_attn.q_proj` and
+`layers.23.self_attn.v_proj`; 55,296 trainable parameters; four finite, non-zero
+gradient steps (losses 1.073, 1.201, 1.305, 0.902; sequences 281/146/172/333);
+frozen-base fingerprint identical before training, after training and after a
+fresh reload; exact fixed-prefix logits after reload; 1.34 s of updates and
+2.86 GB peak reserved. See [`reports/cuda-lora-smoke-01.md`](../reports/cuda-lora-smoke-01.md).
+That establishes technical eligibility only.
+
+Next gates: one bounded capacity measurement near the real 499-token maximum,
+then a frozen improvement proposal (128 updates, checkpoints 32/64/96/128,
+16-task stratified periodic DEV, hard-task safety stop, 10% token-reduction
+threshold) compared against the same CUDA stock baseline with `compare-paired`.
+The 128-update run remains proposal-only until separately authorized. No
+improvement is claimed.

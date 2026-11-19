@@ -24,8 +24,11 @@ with a natural EOS and 53/56 thinking trajectories hit the 2,048-token cap, with
 no failed attempts or watchdog stops. See the
 [CUDA stock baseline](reports/cuda-stock-baseline-01.md) and the
 [Windows-to-WSL runbook](docs/guide.md). Training data is approved on the
-versioned v2 publisher-QA evidence ([migration note](reports/publisher-qa-evidence-migration-v2.md));
-the four-update CUDA LoRA is the next milestone.
+versioned v2 publisher-QA evidence ([migration note](reports/publisher-qa-evidence-migration-v2.md)),
+and the four-update CUDA LoRA smoke passed: 55,296 trainable parameters in exactly
+three target modules, frozen base identical before/after/reload, exact reload
+logits, 1.34 s of updates and 2.86 GB peak ([smoke report](reports/cuda-lora-smoke-01.md)).
+No quality or improvement claim follows from the smoke.
 
 The [current state and completion plan](docs/project-roadmap.md) maps the entire
 pipeline, measured results, remaining gates and acceptance criteria. A reproducible

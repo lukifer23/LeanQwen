@@ -1,0 +1,117 @@
+{
+  "adapter_file_sha256": "0ea0bf55f069cf470c2b32aea70c88a9c503f205ee4024066dae832f555cc615",
+  "adapter_fingerprint_reloaded": "330c38e4f1c5b9aee5e34426d90e2117f4782389d6ce3f5e3939d44b9bef9ff6",
+  "adapter_fingerprint_saved": "330c38e4f1c5b9aee5e34426d90e2117f4782389d6ce3f5e3939d44b9bef9ff6",
+  "adapter_format": "peft-lora",
+  "all_frozen_base_unchanged": true,
+  "backend": "torch-cuda",
+  "checkpoints": [
+    "step-000002.safetensors",
+    "step-000004.safetensors"
+  ],
+  "config_hash": "48784fe07c3ce5ba550151229e1a42904d3ded482077e81510d55bed2eaf1e25",
+  "config_path": "configs/training/external-human-smoke-cuda.yaml",
+  "dataset_hash": "0e2c67b263ffcd722bd23f91ca115133da82c9b456764d2817dba944577210d8",
+  "dataset_path": "data/processed/external-human-smoke8-v1-v2/train.jsonl",
+  "device_peak_reserved_bytes": 2864709632,
+  "fresh_inference": {
+    "correct": 0,
+    "jobs": 2,
+    "purpose": "pipeline sanity only, not a quality measurement"
+  },
+  "frozen_base_after": "b012d98bcfd8187cd8aa2da697d661382f6a46183267caecbf1a5c1c93a9a689",
+  "frozen_base_before": "b012d98bcfd8187cd8aa2da697d661382f6a46183267caecbf1a5c1c93a9a689",
+  "frozen_base_reloaded": "b012d98bcfd8187cd8aa2da697d661382f6a46183267caecbf1a5c1c93a9a689",
+  "git_head": "95df2def884ec2437fa3452559aa5d1373280fae",
+  "improvement_claim": false,
+  "loss_contract": "response-only-full-vocab-fp32-ce-v1",
+  "observed_utc": "2026-11-19T18:23:41.501302+00:00",
+  "optimizer_steps": 4,
+  "publisher_qa_evidence": {
+    "captured_utc": "2026-11-19T17:05:00Z",
+    "note": "Separately captured copy of the same publisher page, adopted by explicit user approval after v1 could not be recovered. Review basis and scope are unchanged.",
+    "path": "data/raw/external-permissions-20261012/gsm8k-human-qa-paper-v2.html",
+    "sha256": "3a5b3ca33cf8813e73609e7503a23f5edc0628b5aa9398b8fd0024787ec5a7b3",
+    "status": "captured_and_pinned",
+    "url": "https://arxiv.org/html/2110.14168v2",
+    "version": "v2"
+  },
+  "reload_logits_exact": true,
+  "reload_verified": true,
+  "rss_peak_observed_bytes": 2684313600,
+  "sequence_lengths": [
+    137,
+    281,
+    172,
+    146,
+    333,
+    262,
+    202,
+    237
+  ],
+  "status": "optimizer_save_reload_generate_ok",
+  "steps": [
+    {
+      "adapter_changed_from_initial": true,
+      "finite_gradients": true,
+      "loss": 1.0731579065322876,
+      "peak_reserved_bytes": 2638217216,
+      "sequence_length": 281,
+      "step": 1,
+      "step_s": 0.5630210489999854,
+      "supervised_tokens": 171,
+      "task_id": "gsm8k-human-train-01595-695a079a906bfc10"
+    },
+    {
+      "adapter_changed_from_initial": true,
+      "finite_gradients": true,
+      "loss": 1.200832486152649,
+      "peak_reserved_bytes": 2638217216,
+      "sequence_length": 146,
+      "step": 2,
+      "step_s": 0.08759332500005712,
+      "supervised_tokens": 82,
+      "task_id": "gsm8k-human-train-00034-0115e82ddf1a324d"
+    },
+    {
+      "adapter_changed_from_initial": true,
+      "finite_gradients": true,
+      "loss": 1.305336833000183,
+      "peak_reserved_bytes": 2638217216,
+      "sequence_length": 172,
+      "step": 3,
+      "step_s": 0.08871968599999036,
+      "supervised_tokens": 112,
+      "task_id": "gsm8k-human-train-03622-81bfa4d94f71b435"
+    },
+    {
+      "adapter_changed_from_initial": true,
+      "finite_gradients": true,
+      "loss": 0.9019010066986084,
+      "peak_reserved_bytes": 2864709632,
+      "sequence_length": 333,
+      "step": 4,
+      "step_s": 0.11834072900001047,
+      "supervised_tokens": 228,
+      "task_id": "gsm8k-human-train-01709-f4c022d4b0c16ece"
+    }
+  ],
+  "targeting": {
+    "adapter_dtypes": [
+      "torch.float32"
+    ],
+    "bias": "none",
+    "dropout": 0.0,
+    "effective_multiplier": 2.0,
+    "lora_alpha": 8,
+    "modules": [
+      "model.layers.22.linear_attn.in_proj_qkv",
+      "model.layers.23.self_attn.q_proj",
+      "model.layers.23.self_attn.v_proj"
+    ],
+    "rank": 4,
+    "trainable_parameters": 55296
+  },
+  "test_evaluated": false,
+  "training_s": 1.3411528269999735
+}

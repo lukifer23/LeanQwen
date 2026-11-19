@@ -42,8 +42,6 @@ class StreamedToken:
 
 class TorchCUDABackend:
     def __init__(self, config):
-        if config.get('adapter_path'):
-            raise ValueError('CUDA adapter loading is implemented with the training milestone')
         self.config = config
         self.device_name = config.get('device', 'cuda:0')
         if not torch.cuda.is_available():
@@ -106,6 +104,23 @@ class TorchCUDABackend:
             'prefill_strategy': 'single_forward_full_prompt',
             'weight_loading': self.loading_report,
         }
+        if config.get('adapter_path'):
+            from peft import PeftModel
+
+            from qwenlean.training.torch_checkpoint import require_approved_torch_adapter
+
+            adapter_root = Path(config['adapter_path'])
+            audited = require_approved_torch_adapter(adapter_root, config)
+            self.model = PeftModel.from_pretrained(self.model, adapter_root/'adapter')
+            self.model.eval()
+            self.model_info.update(
+                adapter_format='peft-lora',
+                adapter_path=str(adapter_root),
+                adapter_file_sha256=audited['file_sha256'],
+                adapter_tensor_fingerprint=audited['tensor_fingerprint'],
+                weights_identifier=(self.model_info['weights_identifier']
+                                    + ':adapter:' + audited['file_sha256']),
+            )
 
     # ---- loading -------------------------------------------------------
     def _load_text_model(self, text_config):

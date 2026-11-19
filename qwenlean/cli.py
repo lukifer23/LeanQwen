@@ -82,8 +82,12 @@ def main():
         from qwenlean.training.external_contract import authorize_training_manifest
         config = yaml.safe_load(Path(args.config).read_text())
         authorize_training_manifest(json.loads(Path(args.quality_manifest).read_text()), config)
-        from qwenlean.training.mlx_sft import train
-
+        if config.get("backend") == "mlx":
+            from qwenlean.training.mlx_sft import train
+        elif config.get("backend") == "torch-cuda":
+            from qwenlean.training.torch_sft import train
+        else:
+            parser.error("train-sft requires a supported backend: mlx or torch-cuda")
         result = train(config, args.dataset, args.quality_manifest, args.output)
         print(json.dumps(result, indent=2))
     elif args.command in {"eval", "generate"}:

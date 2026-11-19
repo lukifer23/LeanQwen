@@ -15,6 +15,7 @@ configs/sampling/finalist.yaml
 configs/sampling/presence-zero.yaml
 configs/sampling/repetition-105.yaml
 configs/training/external-human-smoke-bounded-prefix.yaml
+configs/training/external-human-smoke-cuda.yaml
 configs/training/external-human-smoke-memory-efficient.yaml
 configs/training/external-human-smoke-supervised.yaml
 configs/training/external-human-smoke.yaml
@@ -83,6 +84,9 @@ qwenlean/training/mlx_sft.py
 qwenlean/training/qa_evidence.py
 qwenlean/training/quality.py
 qwenlean/training/solver_contract.py
+qwenlean/training/torch_checkpoint.py
+qwenlean/training/torch_loss.py
+qwenlean/training/torch_sft.py
 qwenlean/training/watchdog.py
 qwenlean/utils/environment.py
 qwenlean/utils/io.py
@@ -94,6 +98,8 @@ reports/baseline_summary.json
 reports/conclusion_calibration_annotations.jsonl
 reports/conclusion_state_measurements.jsonl
 reports/control_reproduction.json
+reports/cuda-lora-smoke-01.json
+reports/cuda-lora-smoke-01.md
 reports/cuda-preflight-01.json
 reports/cuda-stock-baseline-01.json
 reports/cuda-stock-baseline-01.md
@@ -278,6 +284,8 @@ tests/test_solver_reasoning.py
 tests/test_summary_device.py
 tests/test_tail.py
 tests/test_tokenizer_packaging.py
+tests/test_torch_checkpoint_contract.py
+tests/test_torch_lora_targeting.py
 tests/test_torch_sampling.py
 tests/test_training_contract.py
 tests/test_training_watchdog.py

@@ -122,6 +122,27 @@ durable sample. The final report is published only after the watchdog exits
 cleanly, and the frozen protocol, prompts, sampler, seed and cap are unchanged by
 the device overlay.
 
+## CUDA four-update LoRA smoke
+
+Training requires the approved v2 pools; the entry point re-runs source,
+template/EOS and record binding before loading tensors. It refuses an existing
+output, performs its own resource admission and requires the live owned watchdog.
+
+```bash
+uv run --frozen --extra cuda qwenlean train-sft \
+  --config configs/training/external-human-smoke-cuda.yaml \
+  --dataset data/processed/external-human-smoke8-v1-v2/train.jsonl \
+  --quality-manifest data/processed/external-human-smoke8-v1-v2/manifest.json \
+  --output adapters/cuda-smoke-<new>
+```
+
+An adapter loads only through the CUDA approval gate: completion, smoke report,
+identity, the frozen-base certificate, exact reload logits and the saved
+file/tensor hashes must all agree. MLX approval cannot authorize a PEFT
+checkpoint and vice versa. To evaluate against the frozen DEV cohort, pass
+`--adapter adapters/<approved>` to `scripts/phase4_dev.py` with the same CUDA
+overlay and a separate output root, then use `compare-paired`.
+
 ## Apple Silicon MLX (historical path)
 
 Use Apple Silicon macOS, Python 3.12 and uv. The default project dependencies
